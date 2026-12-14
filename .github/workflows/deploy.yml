@@ -4,8 +4,6 @@
 #   FTP_SERVER      e.g. ftp.upseraacademy.in   (hPanel → Files → FTP Accounts)
 #   FTP_USERNAME    FTP account username
 #   FTP_PASSWORD    FTP account password
-#   FTP_SERVER_DIR  folder of the site on the FTP server, ending in "/",
-#                   e.g. "public_html/" or "domains/upseraacademy.in/public_html/"
 # Until FTP_SERVER is set, the workflow only builds and skips the upload.
 
 name: Deploy to Hostinger
@@ -45,7 +43,9 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # The upseraacademy.in FTP account already opens inside public_html,
+          # so upload to its root. ("public_html/" here would nest a second copy.)
+          server-dir: ./
           local-dir: ./dist/
           # Only uploads changed files; never deletes files it didn't upload.
 
