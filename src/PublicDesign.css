@@ -161,7 +161,8 @@
 @media (max-width: 700px) { .pdf-counselling { grid-template-columns: 1fr; } }
 
 .pdf-public .custom-header { min-height: 65px; padding: 8px clamp(12px, 2vw, 24px); }
-.pdf-public .custom-header .custom-logo { height: 34px; width: clamp(104px, 12vw, 140px); object-fit: contain; }
+.pdf-public .custom-header .logo-container, .pdf-public .custom-header .logo-container > a { display: flex; align-items: center; }
+.pdf-public .custom-header .custom-logo { display: block; margin: 0; height: 34px; width: clamp(104px, 12vw, 138px); object-fit: contain; }
 .pdf-public .custom-header .btn-enroll, .pdf-public .custom-header .header-btn { padding: 9px 19px; }
 /* Public artwork uses the 1440px desktop export as its coordinate reference. */
 .pdf-public {
@@ -222,14 +223,16 @@
 .academy-banner > p { max-width: 850px; color: #dedceb; line-height: 1.55; }
 .academy-overview { width: min(1240px, calc(100% - 40px)); margin: 55px auto; padding: clamp(16px, 3vw, 45px); background: var(--academy-surface); border-radius: 24px; }
 .academy-masthead { min-height: 1180px; padding: 166px 20px 96px; }
-.masthead-notch-label { position: absolute; z-index: 1; bottom: 13px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px; padding: 5px 14px; border-radius: 30px; color: #403b83; background: #e8e6f5; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.masthead-notch-label { position: absolute; z-index: 1; bottom: 18px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid #dcdee8; border-radius: 999px; color: #211d47; background: #e8eaf2; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+.masthead-notch-label > span { color: #6158bf; }
 @media (min-width: 851px) {
   .academy-masthead .masthead-stage { margin-top: -5px; }
   .academy-masthead { background: repeating-linear-gradient(90deg, transparent 0, #ffffff09 70px, #ffffff0d 77px, #09062250 80px), radial-gradient(ellipse 82% 61% at 50% 100%, #9b92f6 0%, #726be0 25%, #48418b 55%, transparent 86%), linear-gradient(120deg, #12102b, #211c4e 65%, #302963); }
 }
 @media (max-width: 650px) {
-  .masthead-notch-label { bottom: 2px; font-size: 8px; padding: 2px 5px; gap: 2px; }
-  .masthead-notch-label svg { width: 9px; }
+  .masthead-notch-label { bottom: 8px; font-size: 11px; padding: 4px 10px; gap: 4px; }
+  .pdf-home .academy-masthead::after { height: 46px; background-size: max(100%, 880px) 100%; }
+  .pdf-home .academy-masthead { padding-bottom: 62px; }
 }
 .masthead-word {
   z-index: -1; position: absolute; top: 89px; left: 50%; transform: translateX(-50%);
@@ -259,9 +262,10 @@
 .masthead-project { bottom: 96px; left: 76px; }
 .masthead-job { bottom: 25px; left: 140px; }
 .masthead-stage svg { width: 33px; height: 33px; padding: 8px; border-radius: 10px; background: #665ce8; }
-.pdf-home #courses { background: var(--academy-surface); padding-top: 0; }
+.pdf-home #courses { background: var(--academy-surface); padding-top: clamp(18px, 1.7vw, 26px); }
+.home-courses-intro h2 { margin-bottom: 14px; color: #15133b; font-size: clamp(34px, 4vw, 52px); font-weight: 600; line-height: 1.08; }
+.home-courses-intro p + p { margin-top: 12px; }
 .pdf-home #courses > div { width: min(1240px,100%); max-width: none; }
-.pdf-home #courses > div > div:first-child > span { position: relative; margin-top: -60px; vertical-align: top; z-index: 1; }
 .academy-track-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
 .academy-track { display: flex; text-align: left; align-items: flex-start; flex-direction: column; padding: 28px; border: 1px solid #e2e3ed; border-radius: 22px; background: white; color: #141330; }
 .academy-track svg { width: 48px; height: 48px; padding: 14px; border-radius: 50%; background: #f0f1f7; color: #242051; margin-bottom: 38px; }
@@ -312,7 +316,6 @@
   .masthead-project { bottom: 56px; }
   .masthead-job { bottom: 0; }
   .academy-masthead::after { height: 30px; }
-  .pdf-home #courses > div > div:first-child > span { margin: 6px 0; }
   .academy-track { padding: 16px; }
   .academy-track-grid { gap: 9px; }
   .academy-track svg { margin-bottom: 20px; }
@@ -330,12 +333,43 @@
 .pdf-contact .nav-pill a[href="/contact"], .pdf-catalog .nav-pill a[href="/course"],
 .pdf-course-detail .nav-pill a[href="/course"], .pdf-course-detail .nav-pill a[href="/courses"] { background: #ffffff22; }
 .pdf-public .academy-overview img[alt="underline"], .pdf-course-detail img[alt="underline"] { display: none; }
-.pdf-home .milestone-band, .pdf-home .certificate-band, .pdf-catalog .campus-band {
+.pdf-home .certificate-band, .pdf-catalog .campus-band {
   max-width: none; margin: 0; padding: clamp(50px,7vw,102px) max(22px,calc((100% - 1240px)/2)); color: white; background: var(--academy-bars);
 }
-.pdf-home .milestone-band > div { max-width: 1240px; padding: 0; border: 0; background: transparent; box-shadow: none; }
-.pdf-home .milestone-band .grid { gap: 16px; }
-.pdf-home .milestone-band .grid > div { background: #ffffff17; border: 1px solid #ffffff30; border-radius: 18px; padding: 25px 20px; text-align: left; }
+.milestone-band {
+  --impact-stripe: calc(100vw / 18);
+  padding: clamp(52px, 6.67vw, 96px) 20px;
+  color: white;
+  background:
+    repeating-linear-gradient(90deg, transparent 0, #ffffff0e calc(var(--impact-stripe) * .91), #ffffff08 calc(var(--impact-stripe) * .96), transparent var(--impact-stripe)),
+    radial-gradient(ellipse 48% 52% at 50% 105%, #5a54e8bc 0%, #5a54e8ac 38%, #5a54e857 66%, transparent 100%),
+    linear-gradient(180deg, #0a0929, #19164e);
+}
+.milestone-content { max-width: 1240px; margin: auto; }
+.milestone-heading { text-align: center; margin-bottom: clamp(34px, 4vw, 56px); }
+.milestone-label { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid #ffffff38; border-radius: 999px; background: #ffffff12; color: white; font: 500 13px/18px 'Plus Jakarta Sans', sans-serif; }
+.milestone-label span { color: #a49dff; }
+.pdf-home .milestone-heading h2 { margin: 18px 0 0; font: 550 clamp(34px, 4vw, 52px)/1.08 Outfit, sans-serif; letter-spacing: -.025em; color: white; }
+.milestone-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.milestone-card {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 150px; padding: 22px 24px 26px; border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff29, #ffffff06), linear-gradient(180deg, transparent, #110e328c);
+  border: 1px solid #ffffff38;
+  box-shadow: inset 0 1px 0 #ffffff24, 0 22px 46px -25px #08062888;
+  backdrop-filter: blur(18px);
+}
+.milestone-card dd { order: -1; margin: 0; color: white; font: 600 clamp(36px, 3.6vw, 48px)/1.08 Outfit, sans-serif; letter-spacing: -.035em; }
+.milestone-card dt { margin-top: 12px; color: #ffffffb5; font: 400 14px/1.5 'Plus Jakarta Sans', sans-serif; }
+@media (max-width: 960px) {
+  .milestone-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .milestone-band { --impact-stripe: 48px; }
+  .milestone-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .milestone-card { min-height: 122px; padding: 16px; }
+  .milestone-card:last-child { grid-column: 1 / -1; }
+}
 .pdf-home .advantage-block, .pdf-home .partner-block, .pdf-home .review-block, .pdf-home .achiever-gallery { background: var(--academy-surface); color: var(--pdf-ink); }
 .advantage-grid, .placement-grid, .partner-grid { display: grid; gap: 16px; max-width: 1240px; margin: 0 auto 36px; }
 .advantage-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }

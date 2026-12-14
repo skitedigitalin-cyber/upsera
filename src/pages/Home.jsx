@@ -1017,7 +1017,7 @@ function Home() {
           <div className="masthead-job"><CheckCircle2 /><span>Job Ready<small>Placement Assistance</small></span></div>
           <img className="masthead-student" src="/redesign-home/hero-pdf-portrait.png" alt="Upsera Academy student" width="290" height="434" />
         </div>
-        <span className="masthead-notch-label"><Sparkles size={14} /> CAREER ACCELERATION TRACKS</span>
+        <span className="masthead-notch-label"><span aria-hidden="true">✦</span> Career Acceleration Tracks</span>
       </section>
 
 
@@ -1029,9 +1029,9 @@ function Home() {
       <section id="courses" className="pt-8 pb-14 md:pt-10 md:pb-18 px-4 sm:px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-slate-50/60 to-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand mb-3 tracking-tight">
-              Explore Our <span className="bg-gradient-to-r from-brand via-brand-light to-indigo-600 bg-clip-text text-transparent">Courses</span>
+          <div className="home-courses-intro text-center max-w-3xl mx-auto mb-10">
+            <h2>
+              Explore Our Courses
             </h2>
             <p className="text-lg sm:text-xl font-bold text-brand-light mb-2">
               Build Practical Skills. Create Corporate Opportunities.
@@ -1530,38 +1530,26 @@ function Home() {
         </dialog>
       )}
 
-      {/* Milestones Counter Banner */}
-
-      <section className="milestone-band py-12 md:py-16 px-6 md:px-12 relative z-10">
-        <div className="max-w-6xl mx-auto bg-gradient-to-r from-brand via-[#36308a] to-brand text-white rounded-[32px] md:rounded-[48px] p-8 md:p-12 shadow-2xl">
-          <div className="text-center mb-8">
-            <span className="text-xs uppercase font-extrabold tracking-widest text-indigo-200 bg-white/10 px-4 py-1.5 rounded-full inline-block border border-white/15">
-              MILESTONES
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold mt-2 text-white">Our Impact in Numbers</h3>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 sm:gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-1">1.5M+</div>
-              <p className="text-xs sm:text-sm text-gray-300 font-medium">Trained Professionals</p>
-            </div>
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-indigo-200 mb-1">25K+</div>
-              <p className="text-xs sm:text-sm text-gray-300 font-medium">Placed Professionals</p>
-            </div>
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-1">1200+</div>
-              <p className="text-xs sm:text-sm text-gray-300 font-medium">Industrial Projects</p>
-            </div>
-            <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-1">50+</div>
-              <p className="text-xs sm:text-sm text-gray-300 font-medium">Presence Across Regions</p>
-            </div>
-            <div className="pt-4 md:pt-0 col-span-2 md:col-span-1">
-              <div className="text-3xl sm:text-4xl md:text-5xl font-black text-indigo-200 mb-1">120+</div>
-              <p className="text-xs sm:text-sm text-gray-300 font-medium">Corporate Partners</p>
-            </div>
-          </div>
+      <section className="milestone-band" aria-labelledby="impact-heading">
+        <div className="milestone-content">
+          <header className="milestone-heading">
+            <span className="milestone-label"><span aria-hidden="true">✦</span> Milestones</span>
+            <h2 id="impact-heading">Our Impact in Numbers</h2>
+          </header>
+          <dl className="milestone-grid">
+            {[
+              ['Trained Professionals', '1.5M+'],
+              ['Placed Professionals', '25K+'],
+              ['Industrial Projects', '1200+'],
+              ['Presence Across Regions', '50+'],
+              ['Corporate Partners', '120+'],
+            ].map(([label, value]) => (
+              <div className="milestone-card" key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
