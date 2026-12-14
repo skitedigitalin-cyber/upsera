@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #262262;
+  --color-brand-light: #36308a;
+  --color-brand-dark: #1a1744;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f8faff; /* Slight blue tint for the background */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Modern Agency-Grade Typography Polish */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+p, span, a, button, input, textarea, select, li {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Mobile Team Infinite Marquee */
+.team-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  container-type: inline-size;
+}
+
+@keyframes teamMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-team-marquee {
+  display: flex;
+  width: max-content;
+  animation: teamMarquee 14s linear infinite;
+  will-change: transform;
+}
+
+.animate-team-marquee:hover,
+.animate-team-marquee:active {
+  animation-play-state: paused;
+}
+
+.team-marquee-card {
+  width: calc(50vw - 20px);
+  max-width: 240px;
+  flex-shrink: 0;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+@supports (width: 50cqw) {
+  .team-marquee-card {
+    width: 50cqw;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-team-marquee {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
+/* Float & Radar Keyframes for Enrollment & Team Showcases */
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes reverseSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSubtle 4s ease-in-out infinite 2s;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 32s linear infinite;
+}
+
+.animate-reverse-spin {
+  animation: reverseSpin 42s linear infinite;
+}
+
+/* Tools Infinite Marquee */
+.tools-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+@keyframes toolsMarqueeLTR {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes toolsMarqueeRTL {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-tools-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: toolsMarqueeLTR 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-tools-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: toolsMarqueeRTL 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-tools-marquee-ltr:hover,
+.animate-tools-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tools-marquee-ltr,
+  .animate-tools-marquee-rtl {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+

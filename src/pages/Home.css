@@ -1,0 +1,617 @@
+/* Home.css */
+
+/* Core Brand Colors */
+:root {
+  --brand-color: #262262;
+  --brand-light: #36308a;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes floatDelayed {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px 40px;
+  text-align: center;
+  z-index: 1;
+  min-height: calc(100vh - 100px); /* Fill screen but allow growing */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center everything vertically */
+  align-items: center;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: url('/grid.png');
+  background-size: 1000px;
+  background-position: center top;
+  background-repeat: no-repeat;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* Ambient Brand Glows */
+.brand-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(38, 34, 98, 0.15); /* #262262 with opacity */
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-1 { top: -5%; left: -10%; width: 600px; height: 600px; }
+.glow-2 { top: 25%; right: -15%; width: 700px; height: 700px; }
+.glow-3 { top: 55%; left: -15%; width: 800px; height: 800px; background: rgba(38, 34, 98, 0.2); }
+.glow-4 { top: 80%; right: -10%; width: 600px; height: 600px; }
+
+.hero-title {
+  font-size: 46px; 
+  font-weight: 900;
+  color: var(--brand-color);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-top: 0px;
+  margin-bottom: 20px;
+  animation: fadeInUp 1s ease-out;
+  flex-shrink: 0;
+}
+
+/* Hero Image & Cards Container */
+.hero-content {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 900px;
+  width: 100%;
+}
+
+.hero-boy-img {
+  position: relative;
+  z-index: 10;
+  height: auto;
+  max-height: 450px;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+  -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  animation: fadeInUp 1.2s ease-out;
+}
+
+/* Floating Cards Layout */
+.floating-card {
+  position: absolute;
+  background-color: white;
+  padding: 12px 16px; 
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px; 
+  width: 270px; 
+  text-align: left;
+  z-index: 20;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1.5s ease-out backwards;
+}
+
+.floating-card:hover {
+  transform: scale(1.05) !important; /* overrides float */
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+}
+
+.floating-card.top-left {
+  top: 10%;
+  left: -5%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-card.top-right {
+  top: 20%;
+  right: -5%;
+  animation: floatDelayed 7s ease-in-out infinite;
+}
+
+.floating-card.bottom-left {
+  bottom: 10%;
+  left: 0%;
+  animation: floatDelayed 6.5s ease-in-out infinite;
+}
+
+.floating-card.bottom-right {
+  bottom: 15%;
+  right: 0%;
+  animation: float 7.5s ease-in-out infinite;
+}
+
+.card-icon-wrap {
+  background-color: var(--brand-color);
+  color: white;
+  padding: 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-content h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--brand-color);
+  margin: 0 0 4px 0;
+}
+
+.card-content p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Header Styling (Custom) */
+.custom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.custom-logo {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+  margin-top: -20px; /* offset extra whitespace in the image if any */
+  margin-bottom: -20px;
+}
+
+.nav-pill {
+  display: flex;
+  gap: 40px;
+  background-color: white;
+  padding: 16px 40px;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.nav-pill a {
+  text-decoration: none;
+  color: #334155;
+  font-weight: 600;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.nav-pill a:hover {
+  color: var(--brand-color);
+}
+
+.btn-enroll {
+  background-color: var(--brand-color);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(38, 34, 98, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-enroll:hover {
+  background-color: var(--brand-light);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px rgba(38, 34, 98, 0.3);
+}
+
+/* Learn Section Pinned Memo Cards */
+.learn-box-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.learn-box-container {
+  position: relative;
+  width: 1000px;
+  height: 940px;
+  margin: 0 auto;
+  transform-origin: top center;
+  flex-shrink: 0;
+}
+
+.pinned-note-card {
+  position: absolute;
+  width: 295px;
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 12px 12px 14px 12px;
+  box-shadow: 
+    0 25px 45px -12px rgba(15, 23, 42, 0.08),
+    0 10px 20px -6px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.pinned-note-card:hover {
+  transform: translateY(-8px) scale(1.03) !important;
+  box-shadow: 
+    0 35px 65px -15px rgba(15, 23, 42, 0.14),
+    0 16px 30px -8px rgba(15, 23, 42, 0.07),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  z-index: 30;
+}
+
+.pinned-note-inner {
+  width: 100%;
+  border-radius: 20px;
+  padding: 22px 20px 24px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Marquee Auto Slider */
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-container {
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-container:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Responsive Layouts (Mobile) */
+@media (max-width: 768px) {
+  .nav-pill {
+    display: none !important; /* Force hide to prevent overriding tailwind's hidden */
+  }
+  .custom-header {
+    padding: 12px 20px;
+  }
+  .custom-logo {
+    height: 80px;
+    margin: 0;
+  }
+  .hero-title {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  .hero-section {
+    padding-top: 10px;
+  }
+  .hero-content {
+    flex-direction: column;
+    height: auto;
+  }
+  .hero-boy-img {
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  .floating-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 350px;
+    margin: 8px auto !important;
+    animation: fadeInUp 1s ease-out backwards !important;
+  }
+}
+
+/* Scaling flowchart for smaller screens */
+@media (max-width: 1024px) {
+  .learn-box-container {
+    transform: scale(0.75);
+    margin-bottom: -235px;
+  }
+}
+
+@media (max-width: 768px) {
+  .learn-box-container {
+    transform: scale(0.6);
+    margin-bottom: -375px;
+  }
+}
+
+@media (max-width: 520px) {
+  .learn-box-container {
+    transform: scale(0.45);
+    margin-bottom: -515px;
+  }
+}
+
+@media (max-width: 390px) {
+  .learn-box-container {
+    transform: scale(0.38);
+    margin-bottom: -580px;
+  }
+}
+
+/* Success Stories Reels Styling */
+.reel-card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: #0f172a;
+}
+
+.reel-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 45px rgba(38, 34, 98, 0.25);
+}
+
+/* Testimonial Card Styling */
+.testimonial-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(38, 34, 98, 0.08);
+  border-color: rgba(38, 34, 98, 0.2);
+}
+
+/* Companies Logo Carousel - Dual Directional Marquee */
+.companies-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+  will-change: transform;
+}
+
+.companies-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Split Hero Floating Cards */
+.floating-card-new {
+  position: absolute;
+  background-color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 18px;
+  box-shadow: 0 16px 32px rgba(38, 34, 98, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 235px;
+  text-align: left;
+  z-index: 25;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.floating-card-new:hover {
+  transform: scale(1.06) !important;
+  box-shadow: 0 22px 45px rgba(38, 34, 98, 0.18);
+  border-color: rgba(38, 34, 98, 0.3);
+}
+
+.floating-card-new.top-left {
+  top: 10%;
+  left: -45px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-card-new.top-right {
+  top: 20%;
+  right: -40px;
+  animation: floatDelayed 7s ease-in-out infinite;
+}
+
+.floating-card-new.bottom-left {
+  bottom: 22%;
+  left: -35px;
+  animation: floatDelayed 6.5s ease-in-out infinite;
+}
+
+.floating-card-new.bottom-right {
+  bottom: 8%;
+  right: -35px;
+  animation: float 7.5s ease-in-out infinite;
+}
+
+.card-icon-wrap-sm {
+  background-color: var(--brand-color);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(38, 34, 98, 0.25);
+}
+
+/* Interactive Career Launchpad & Studio Console */
+.cockpit-nav-scroll {
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(38, 34, 98, 0.2) transparent;
+}
+
+.cockpit-nav-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cockpit-nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cockpit-nav-scroll::-webkit-scrollbar-thumb {
+  background: rgba(38, 34, 98, 0.2);
+  border-radius: 999px;
+}
+
+.cockpit-nav-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(38, 34, 98, 0.4);
+}
+
+/* Course Carousel Slider */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Why Choose Upsera - Vertical Downward Infinite Marquee */
+@keyframes scrollVerticalDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.vertical-marquee-track {
+  animation: scrollVerticalDown 28s linear infinite;
+  will-change: transform;
+}
+
+.vertical-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Student Testimonials Wall of Love Marquee - Continuous Non-Stop Flow */
+.testimonials-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 45s linear infinite;
+  will-change: transform;
+}
+
+.testimonials-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 45s linear infinite;
+  will-change: transform;
+}
+
+
+
+
+
+
+

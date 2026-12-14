@@ -1,0 +1,54 @@
+# Builds the site and uploads dist/ to Hostinger on every push to main.
+#
+# One-time setup by the repo owner (Settings → Secrets and variables → Actions):
+#   FTP_SERVER      e.g. ftp.upseraacademy.in   (hPanel → Files → FTP Accounts)
+#   FTP_USERNAME    FTP account username
+#   FTP_PASSWORD    FTP account password
+#   FTP_SERVER_DIR  folder of the site on the FTP server, ending in "/",
+#                   e.g. "public_html/" or "domains/upseraacademy.in/public_html/"
+# Until FTP_SERVER is set, the workflow only builds and skips the upload.
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload to Hostinger (FTP)
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: ./dist/
+          # Only uploads changed files; never deletes files it didn't upload.
+
+      - name: FTP not configured
+        if: env.HAS_FTP != 'true'
+        run: echo "::warning::Build OK, upload skipped. Ask the repo owner to add the FTP_* secrets (see top of deploy.yml)."
