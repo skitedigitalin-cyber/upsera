@@ -1,3 +1,4 @@
+import MobileNavigation from '../components/MobileNavigation';
 import React, { useState, useEffect } from 'react';
 import {
   Menu,
@@ -581,21 +582,10 @@ function AppDevelopmentCourse() {
       <div className="brand-glow glow-4" />
 
       {/* Mobile Sidebar Menu */}
-      <div
-        className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${
-          isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={() => setIsMobileMenuOpen(false)}
-      >
-        <div
-          className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${
-            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-          onClick={(e) => e.stopPropagation()}
-        >
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button
+            <button aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)}
               className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition"
             >
@@ -616,8 +606,7 @@ function AppDevelopmentCourse() {
               Enquire Now
             </a>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Header Container with Background */}
       <div
@@ -631,7 +620,7 @@ function AppDevelopmentCourse() {
         <header className="custom-header">
           <div className="logo-container">
             <Link to="/">
-              <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+              <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
             </Link>
           </div>
           <nav className="nav-pill hidden md:flex">
@@ -641,10 +630,11 @@ function AppDevelopmentCourse() {
             <Link to="/contact">Contact</Link>
           </nav>
           <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
             <a href="#enquire-now" className="header-btn hidden sm:inline-flex">
               Enquire Now
             </a>
-            <button
+            <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen}
               className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition"
               onClick={() => setIsMobileMenuOpen(true)}
             >
@@ -654,117 +644,18 @@ function AppDevelopmentCourse() {
         </header>
 
         {/* Hero Section */}
-        <section className="relative w-full pt-4 pb-14 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
-            {/* Breadcrumb Navigation */}
-            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
-              <Link to="/" className="hover:text-brand font-medium">Home</Link>
-              <span>/</span>
-              <Link to="/courses" className="hover:text-brand font-medium">Courses</Link>
-              <span>/</span>
-              <span className="text-brand font-bold">App Development Course in Coimbatore</span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Column: Heading & CTAs */}
-              <div className="lg:col-span-7 flex flex-col items-start text-left">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-brand text-xs font-black tracking-wider uppercase mb-4 shadow-xs">
-                  <Smartphone size={14} className="text-brand animate-pulse" />
-                  <span>Android &amp; Mobile App Development Training in Coimbatore</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-black text-brand leading-[1.15] tracking-tight mb-4">
-                  App Development Course in Coimbatore &ndash; <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-brand-light to-indigo-600">Build Powerful Apps</span> with AI Skills.
-                </h1>
-
-                <p className="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-3">
-                  Think Innovative. Code Creatively. Turn Your Ideas into Powerful Apps and a Successful Career!
-                </p>
-
-                <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-6 font-medium max-w-2xl">
-                  Bring your innovative ideas to life with our app development course in Coimbatore and learn to create mobile applications through hands-on training with state-of-the-art AI tools. Whether you&apos;re a beginner, a student, or a fresher, our Android App Development Course introduces you to essential app development, programming, user-friendly layouts, and testing through real-world projects.
-                </p>
-
-                {/* Highlight Bar (Strictly from PDF) */}
-                <div className="flex flex-wrap items-center gap-4 mb-8 bg-white/95 backdrop-blur-sm border border-gray-100 px-5 py-3 rounded-2xl shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-black text-brand">
-                    <Sparkles size={16} className="text-brand-light" />
-                    <span>30% Theory · 70% Practical · 1M Training + 2M Internship</span>
-                  </div>
-                  <div className="h-4 w-px bg-gray-200 hidden sm:block" />
-                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                    <Award size={16} className="text-brand" />
-                    <span>ISO 9001:2015 Certified Institute</span>
-                  </div>
-                </div>
-
-                {/* Action CTAs */}
-                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
-                  <a
-                    href="#enquire-now"
-                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
-                  >
-                    <span>Enquire Now</span>
-                    <ArrowRight size={18} />
-                  </a>
-                  <a
-                    href="tel:+919360514241"
-                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
-                  >
-                    <Phone size={17} />
-                    <span>Contact Upsera Academy</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Column: Clean App Development Showcase (PDF Skills Only) */}
-              <div className="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
-                <div className="relative w-full max-w-[460px] rounded-[32px] overflow-hidden bg-slate-900 border-2 border-indigo-200/80 shadow-2xl flex flex-col group">
-                  <div className="bg-slate-950 px-4 py-2.5 flex items-center justify-between border-b border-slate-800 text-xs">
-                    <div className="flex items-center gap-2">
-                      <Smartphone size={14} className="text-indigo-300" />
-                      <span className="text-slate-200 font-sans font-bold text-[11px]">Android &amp; Mobile App Development</span>
-                    </div>
-                    <span className="text-[10px] text-indigo-300 font-semibold">
-                      Coimbatore
-                    </span>
-                  </div>
-
-                  {/* Mobile Developer Photo */}
-                  <div className="relative overflow-hidden aspect-[16/11]">
-                    <img
-                      src={appDevHeroImg}
-                      alt="Upsera Academy App Development Course in Coimbatore"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                  </div>
-
-                  {/* PDF Tools Summary Footer */}
-                  <div className="bg-slate-950 p-4 border-t border-slate-800 text-left">
-                    <div className="flex flex-wrap gap-1.5 mb-2">
-                      {['Java', 'Kotlin', 'Flutter', 'Android Studio', 'AI Tools'].map((tech) => (
-                        <span key={tech} className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-white/10 text-indigo-100 border border-white/10">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="text-[11px] text-slate-300 font-medium flex items-center gap-1.5">
-                      <CheckCircle2 size={12} className="text-indigo-300 shrink-0" />
-                      <span>1 Month Training + 2 Months Real Project Internship</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="academy-banner">
+          <div className="academy-eyebrow">Android &amp; Mobile App Development Training in Coimbatore</div>
+          <h1>App Development Course in Coimbatore &ndash; Build Powerful Apps with AI Skills.</h1>
+          <p>Think Innovative. Code Creatively. Turn Your Ideas into Powerful Apps and a Successful Career!</p>
+          <span className="banner-notch-label"><span aria-hidden="true">✦</span> Course Overview</span>
         </section>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-12 relative z-10">
         
         {/* Section: Our Learning Approach (PDF Pages 2-3) */}
-        <section className="mb-24 relative">
+        <section className="pdf-learning mb-24 relative">
           <div className="bg-gradient-to-br from-white via-indigo-50/30 to-indigo-50/20 rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div className="max-w-3xl mb-8">
               <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200/80">
@@ -779,16 +670,18 @@ function AppDevelopmentCourse() {
             </div>
 
             {/* 4 Pillars Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            <div className="learning-panels">
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-brand mb-1">30%</div>
                 <div className="text-xs font-bold text-gray-800">Concept Theory</div>
                 <div className="text-[11px] text-gray-500 mt-1">Java/Kotlin OOPs &amp; mobile architecture</div>
+              <ul className="learning-points"><li>How mobile apps work: Android &amp; iOS platforms</li><li>Programming fundamentals: variables, loops &amp; functions</li><li>Mobile UI/UX principles &amp; app architecture</li><li>APIs, JSON &amp; app security fundamentals</li></ul>
               </div>
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-brand mb-1">70%</div>
                 <div className="text-xs font-bold text-gray-800">Practical Coding</div>
                 <div className="text-[11px] text-gray-500 mt-1">Android Studio labs, APIs &amp; testing</div>
+              <ul className="learning-points"><li>Build Android apps in Android Studio with Kotlin &amp; Java</li><li>Cross-platform apps with Flutter</li><li>Firebase auth, database &amp; API integration</li><li>Test, debug and publish to the Google Play Store</li></ul>
               </div>
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-brand-light mb-1">1 Month</div>
@@ -803,6 +696,197 @@ function AppDevelopmentCourse() {
             </div>
           </div>
         </section>
+
+        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start scroll-mt-20">
+          <h2 className="curriculum-title">Course Curriculum</h2>
+          {/* Left: Course Modules Accordion */}
+          <div className="flex flex-col items-center md:items-start">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Modules
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="flex flex-col gap-3 w-full">
+              {courseModules.map((module, idx) => (
+                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => toggleModuleAccordion(idx)}
+                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
+                  >
+                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
+                    <ChevronDown
+                      size={20}
+                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  <div
+                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
+                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
+                        <ul className="flex flex-col gap-2.5">
+                          {module.topics.map((topic, tIdx) => (
+                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
+                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
+                              <span>{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Course Overview */}
+          <div className="flex flex-col items-center md:items-start sticky top-28">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Overview
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
+              <p>
+                Upsera&apos;s App Development Course in Coimbatore imparts necessary skills and knowledge to students in designing and developing mobile apps. The course trains beginners in app development concepts, programming fundamentals, Android app engineering, and modern AI coding tools.
+              </p>
+              <p>
+                The topics covered in this program are Android app development, UI/UX design, programming languages, mobile app testing, databases, APIs, app deployment, and AI tools.
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Award size={18} className="text-brand-light" />
+                  <span>ISO Certified</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <MonitorPlay size={18} className="text-brand-light" />
+                  <span>Online &amp; Offline Classes</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Briefcase size={18} className="text-brand-light" />
+                  <span>Placement Support</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Users size={18} className="text-brand-light" />
+                  <span>1:1 Doubt Clearing</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <a
+                  href="#enquire-now"
+                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+                >
+                  <span>Download Detailed Syllabus &amp; Enquire</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mb-24 scroll-mt-20" id="career-opportunities">
+          <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm">
+            <div className="max-w-3xl mb-8">
+              <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                Popular Career Roles
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
+                Career Opportunities After Completing App Development Courses in Coimbatore
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
+                By learning app development, you can access a vast array of technology-related jobs and professions. Through hands-on training and experience gained by building real-world apps, even beginners can consider the following professional opportunities:
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {careerRoles.map((role, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all flex items-center gap-3"
+                >
+                  <div className="w-8 h-8 rounded-xl bg-indigo-50 text-brand font-black text-xs flex items-center justify-center shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </div>
+                  <div className="text-xs sm:text-sm font-bold text-gray-900 leading-snug">
+                    {role.title}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div className="course-outcomes-eligibility">
+        <section className="paired-outcomes">
+          <div className="bg-gradient-to-br from-indigo-950 via-brand to-[#15123d] text-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-white/10">
+            <span className="text-[11px] font-black tracking-widest text-indigo-300 uppercase bg-white/10 px-3 py-1 rounded-full">
+              What You Will Achieve
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mt-3 mb-8 text-white">
+              Outcomes of the App Development Course
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {courseOutcomes.map((item) => (
+                <div
+                  key={item.num}
+                  className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-all"
+                >
+                  <div className="text-2xl font-black text-indigo-300 mb-2">{item.num}</div>
+                  <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="mb-24 scroll-mt-20" id="who-can-join">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              Beginner Friendly &middot; Start From Scratch
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
+              Who Can Join This App Development Course?
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
+              The App Development Course in Coimbatore at Upsera Academy is suitable for anyone interested in learning how to create mobile applications. No previous app development experience is required.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {whoCanJoin.map((w) => {
+              const IconComp = w.icon;
+              return (
+                <div
+                  key={w.num}
+                  className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs text-center flex flex-col items-center hover:shadow-md hover:border-brand/40 transition"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center mb-3">
+                    <IconComp size={22} />
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-black text-gray-900 mb-1">
+                    {w.title}
+                  </h3>
+                  <p className="text-[11px] text-gray-500 leading-tight font-medium">
+                    {w.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        </div>
 
         {/* Section: Student Success Stories (Matching Digital Marketing Layout) */}
         <section className="mb-24">
@@ -955,63 +1039,9 @@ function AppDevelopmentCourse() {
         </section>
 
         {/* Section: Career Opportunities & Popular Roles (Strictly from PDF Pages 4-5) */}
-        <section className="mb-24 scroll-mt-20" id="career-opportunities">
-          <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm">
-            <div className="max-w-3xl mb-8">
-              <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-                Popular Career Roles
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
-                Career Opportunities After Completing App Development Courses in Coimbatore
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
-                By learning app development, you can access a vast array of technology-related jobs and professions. Through hands-on training and experience gained by building real-world apps, even beginners can consider the following professional opportunities:
-              </p>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {careerRoles.map((role, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all flex items-center gap-3"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-indigo-50 text-brand font-black text-xs flex items-center justify-center shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-gray-900 leading-snug">
-                    {role.title}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* Section: Outcomes of the Course (PDF Page 5) */}
-        <section className="mb-24">
-          <div className="bg-gradient-to-br from-indigo-950 via-brand to-[#15123d] text-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-white/10">
-            <span className="text-[11px] font-black tracking-widest text-indigo-300 uppercase bg-white/10 px-3 py-1 rounded-full">
-              What You Will Achieve
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mt-3 mb-8 text-white">
-              Outcomes of the App Development Course
-            </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {courseOutcomes.map((item) => (
-                <div
-                  key={item.num}
-                  className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-all"
-                >
-                  <div className="text-2xl font-black text-indigo-300 mb-2">{item.num}</div>
-                  <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Section: Why Learn at Upsera Academy + Course Overview (PDF Pages 5-6) */}
         <section className="mb-24 scroll-mt-20" id="why-choose-us">
@@ -1053,101 +1083,7 @@ function AppDevelopmentCourse() {
         </section>
 
         {/* Section: Course Modules & Course Overview (Matching Digital Marketing Standard Layout) */}
-        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start scroll-mt-20">
-          {/* Left: Course Modules Accordion */}
-          <div className="flex flex-col items-center md:items-start">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Modules
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
 
-            <div className="flex flex-col gap-3 w-full">
-              {courseModules.map((module, idx) => (
-                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => toggleModuleAccordion(idx)}
-                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
-                  >
-                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
-                    <ChevronDown
-                      size={20}
-                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-
-                  <div
-                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
-                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
-                        <ul className="flex flex-col gap-2.5">
-                          {module.topics.map((topic, tIdx) => (
-                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
-                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
-                              <span>{topic}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right: Course Overview */}
-          <div className="flex flex-col items-center md:items-start sticky top-28">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Overview
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
-
-            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
-              <p>
-                Upsera&apos;s App Development Course in Coimbatore imparts necessary skills and knowledge to students in designing and developing mobile apps. The course trains beginners in app development concepts, programming fundamentals, Android app engineering, and modern AI coding tools.
-              </p>
-              <p>
-                The topics covered in this program are Android app development, UI/UX design, programming languages, mobile app testing, databases, APIs, app deployment, and AI tools.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Award size={18} className="text-brand-light" />
-                  <span>ISO Certified</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <MonitorPlay size={18} className="text-brand-light" />
-                  <span>Online &amp; Offline Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Briefcase size={18} className="text-brand-light" />
-                  <span>Placement Support</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Users size={18} className="text-brand-light" />
-                  <span>1:1 Doubt Clearing</span>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <a
-                  href="#enquire-now"
-                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
-                >
-                  <span>Download Detailed Syllabus &amp; Enquire</span>
-                  <ArrowRight size={16} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Section: App Development Tools & Technologies You Will Master (Dual-Row Marquee) */}
         <section className="mb-24 scroll-mt-20" id="tools-technologies">
@@ -1359,41 +1295,7 @@ function AppDevelopmentCourse() {
         </section>
 
         {/* Section: Who Can Join (PDF Page 14) */}
-        <section className="mb-24 scroll-mt-20" id="who-can-join">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-              Beginner Friendly &middot; Start From Scratch
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
-              Who Can Join This App Development Course?
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
-              The App Development Course in Coimbatore at Upsera Academy is suitable for anyone interested in learning how to create mobile applications. No previous app development experience is required.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {whoCanJoin.map((w) => {
-              const IconComp = w.icon;
-              return (
-                <div
-                  key={w.num}
-                  className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs text-center flex flex-col items-center hover:shadow-md hover:border-brand/40 transition"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center mb-3">
-                    <IconComp size={22} />
-                  </div>
-                  <h3 className="text-xs sm:text-sm font-black text-gray-900 mb-1">
-                    {w.title}
-                  </h3>
-                  <p className="text-[11px] text-gray-500 leading-tight font-medium">
-                    {w.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
 
         {/* Section: Certification (PDF Page 14) */}
         <section className="mb-24">
@@ -1648,7 +1550,105 @@ function AppDevelopmentCourse() {
         </section>
 
         {/* Lead Capture Consultation Form (#enquire-now) */}
-        <section className="mb-24 scroll-mt-20" id="enquire-now">
+        <section className="academy-overview">
+          <div className="max-w-7xl mx-auto px-4 md:px-12">
+            {/* Breadcrumb Navigation */}
+            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
+              <Link to="/" className="hover:text-brand font-medium">Home</Link>
+              <span>/</span>
+              <Link to="/courses" className="hover:text-brand font-medium">Courses</Link>
+              <span>/</span>
+              <span className="text-brand font-bold">App Development Course in Coimbatore</span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Column: Heading & CTAs */}
+              <div className="lg:col-span-7 flex flex-col items-start text-left">
+
+
+
+
+
+
+                <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-6 font-medium max-w-2xl">
+                  Bring your innovative ideas to life with our app development course in Coimbatore and learn to create mobile applications through hands-on training with state-of-the-art AI tools. Whether you&apos;re a beginner, a student, or a fresher, our Android App Development Course introduces you to essential app development, programming, user-friendly layouts, and testing through real-world projects.
+                </p>
+
+                {/* Highlight Bar (Strictly from PDF) */}
+                <div className="flex flex-wrap items-center gap-4 mb-8 bg-white/95 backdrop-blur-sm border border-gray-100 px-5 py-3 rounded-2xl shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-black text-brand">
+                    <Sparkles size={16} className="text-brand-light" />
+                    <span>30% Theory · 70% Practical · 1M Training + 2M Internship</span>
+                  </div>
+                  <div className="h-4 w-px bg-gray-200 hidden sm:block" />
+                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                    <Award size={16} className="text-brand" />
+                    <span>ISO 9001:2015 Certified Institute</span>
+                  </div>
+                </div>
+
+                {/* Action CTAs */}
+                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                  <a
+                    href="#enquire-now"
+                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
+                  >
+                    <span>Enquire Now</span>
+                    <ArrowRight size={18} />
+                  </a>
+                  <a
+                    href="tel:+919360514241"
+                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+                  >
+                    <Phone size={17} />
+                    <span>Contact Upsera Academy</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column: Clean App Development Showcase (PDF Skills Only) */}
+              <div className="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
+                <div className="relative w-full max-w-[460px] rounded-[32px] overflow-hidden bg-slate-900 border-2 border-indigo-200/80 shadow-2xl flex flex-col group">
+                  <div className="bg-slate-950 px-4 py-2.5 flex items-center justify-between border-b border-slate-800 text-xs">
+                    <div className="flex items-center gap-2">
+                      <Smartphone size={14} className="text-indigo-300" />
+                      <span className="text-slate-200 font-sans font-bold text-[11px]">Android &amp; Mobile App Development</span>
+                    </div>
+                    <span className="text-[10px] text-indigo-300 font-semibold">
+                      Coimbatore
+                    </span>
+                  </div>
+
+                  {/* Mobile Developer Photo */}
+                  <div className="relative overflow-hidden aspect-[16/11]">
+                    <img
+                      src={appDevHeroImg}
+                      alt="Upsera Academy App Development Course in Coimbatore"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                  </div>
+
+                  {/* PDF Tools Summary Footer */}
+                  <div className="bg-slate-950 p-4 border-t border-slate-800 text-left">
+                    <div className="flex flex-wrap gap-1.5 mb-2">
+                      {['Java', 'Kotlin', 'Flutter', 'Android Studio', 'AI Tools'].map((tech) => (
+                        <span key={tech} className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-white/10 text-indigo-100 border border-white/10">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="text-[11px] text-slate-300 font-medium flex items-center gap-1.5">
+                      <CheckCircle2 size={12} className="text-indigo-300 shrink-0" />
+                      <span>1 Month Training + 2 Months Real Project Internship</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+<section className="mb-24 scroll-mt-20" id="enquire-now">
           <div className="bg-gradient-to-br from-[#262262] via-[#201c54] to-[#15123d] text-white rounded-[36px] p-8 sm:p-12 lg:p-16 shadow-2xl border border-white/10 relative overflow-hidden">
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               

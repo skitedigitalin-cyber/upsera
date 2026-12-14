@@ -1,3 +1,4 @@
+import MobileNavigation from '../components/MobileNavigation';
 import React, { useState, useEffect } from 'react';
 import {
   Menu,
@@ -692,21 +693,10 @@ function PersonalBrandingCourse() {
       <div className="brand-glow glow-4" />
 
       {/* Mobile Sidebar Menu */}
-      <div
-        className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${
-          isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={() => setIsMobileMenuOpen(false)}
-      >
-        <div
-          className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${
-            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-          onClick={(e) => e.stopPropagation()}
-        >
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button
+            <button aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)}
               className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition"
             >
@@ -727,8 +717,7 @@ function PersonalBrandingCourse() {
               Enquire Now
             </a>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Header Container with Background */}
       <div
@@ -742,7 +731,7 @@ function PersonalBrandingCourse() {
         <header className="custom-header">
           <div className="logo-container">
             <Link to="/">
-              <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+              <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
             </Link>
           </div>
           <nav className="nav-pill hidden md:flex">
@@ -752,10 +741,11 @@ function PersonalBrandingCourse() {
             <Link to="/contact">Contact</Link>
           </nav>
           <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
             <a href="#enquire-now" className="header-btn hidden sm:inline-flex">
               Enquire Now
             </a>
-            <button
+            <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen}
               className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition"
               onClick={() => setIsMobileMenuOpen(true)}
             >
@@ -765,122 +755,18 @@ function PersonalBrandingCourse() {
         </header>
 
         {/* Hero Section */}
-        <section className="relative w-full pt-4 pb-14 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
-            {/* Breadcrumb Navigation */}
-            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
-              <Link to="/" className="hover:text-brand font-medium">Home</Link>
-              <span>/</span>
-              <Link to="/courses" className="hover:text-brand font-medium">Courses</Link>
-              <span>/</span>
-              <span className="text-brand font-bold">Personal Branding Course in Coimbatore</span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Column: Heading & CTAs */}
-              <div className="lg:col-span-7 flex flex-col items-start text-left">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand/5 border border-brand/15 text-brand text-xs font-black tracking-wider uppercase mb-4 shadow-xs">
-                  <Sparkles size={14} className="text-brand-light animate-pulse" />
-                  <span>Personal Branding Strategy Course in Coimbatore</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-black text-brand leading-[1.15] tracking-tight mb-4">
-                  Personal Branding Course in Coimbatore &ndash; <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-brand-light to-indigo-600">Build Your Professional Identity</span> with Digital Skills
-                </h1>
-
-                <p className="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-3">
-                  Build Your Identity. Grow Your Influence. Turn Your Personal Brand into an Opportunity!
-                </p>
-
-                <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-6 font-medium max-w-2xl">
-                  Join Upsera Academy&apos;s Personal Branding Course in Coimbatore to develop a strong, professional personal brand identity in the digital world. Learn personal branding, content creation, LinkedIn optimisation, social media branding, and networking with professionals. Get hands-on training on building your brand, engaging with your target audience, and enhancing your professional growth.
-                </p>
-
-                {/* Highlight Bar (Strictly from PDF) */}
-                <div className="flex flex-wrap items-center gap-4 mb-8 bg-white/95 backdrop-blur-sm border border-gray-100 px-5 py-3 rounded-2xl shadow-sm">
-                  <div className="flex items-center gap-2 text-xs font-black text-brand">
-                    <Sparkles size={16} className="text-brand-light" />
-                    <span>30% Theory · 70% Practical · 1M Training + 2M Internship</span>
-                  </div>
-                  <div className="h-4 w-px bg-gray-200 hidden sm:block" />
-                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                    <Award size={16} className="text-brand-light" />
-                    <span>ISO 9001:2015 Certified Institute</span>
-                  </div>
-                </div>
-
-                {/* Action CTAs */}
-                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
-                  <a
-                    href="#enquire-now"
-                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
-                  >
-                    <span>Enquire Now</span>
-                    <ArrowRight size={18} />
-                  </a>
-                  <a
-                    href="tel:+919360514241"
-                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
-                  >
-                    <Phone size={17} />
-                    <span>Contact Upsera Academy</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Column: Clean Editorial Photo Showcase (PDF Content Only) */}
-              <div className="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
-                <div className="relative w-full max-w-[460px] rounded-[32px] overflow-hidden bg-white border-2 border-slate-200/90 shadow-2xl flex flex-col group">
-                  <div className="bg-gradient-to-r from-[#262262] to-[#36308a] px-5 py-3 flex items-center justify-between text-white">
-                    <span className="text-xs font-bold tracking-wide">Personal Branding Strategy</span>
-                    <span className="text-[10px] font-semibold text-indigo-100">Coimbatore</span>
-                  </div>
-
-                  {/* Hero Photography Frame */}
-                  <div className="relative overflow-hidden aspect-[16/11] bg-slate-100">
-                    <img
-                      src={personalBrandingHeroImg}
-                      alt="Personal Branding Course in Coimbatore at Upsera Academy"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
-                  </div>
-
-                  {/* PDF Core Pillars Footer */}
-                  <div className="bg-white p-4 sm:p-5 text-left">
-                    <div className="text-[11px] text-gray-500 font-semibold mb-3">
-                      1 Month Training + 2 Months Real Project Internship
-                    </div>
-                    <div className="grid grid-cols-2 gap-2 text-[11px] font-bold text-gray-700">
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>LinkedIn Optimization</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>Content Creation</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>Social Media Branding</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>AI Tools for Branding</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="academy-banner">
+          <div className="academy-eyebrow">Personal Branding Strategy Course in Coimbatore</div>
+          <h1>Personal Branding Course in Coimbatore &ndash; Build Your Professional Identity with Digital Skills</h1>
+          <p>Build Your Identity. Grow Your Influence. Turn Your Personal Brand into an Opportunity!</p>
+          <span className="banner-notch-label"><span aria-hidden="true">✦</span> Course Overview</span>
         </section>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-12 relative z-10">
         
         {/* Section: Our Learning Approach (PDF Page 2) */}
-        <section className="mb-24 relative">
+        <section className="pdf-learning mb-24 relative">
           <div className="bg-gradient-to-br from-white via-indigo-50/30 to-indigo-50/20 rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div className="max-w-3xl mb-8">
               <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-brand/15">
@@ -895,16 +781,18 @@ function PersonalBrandingCourse() {
             </div>
 
             {/* 4 Pillars Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            <div className="learning-panels">
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-brand mb-1">30%</div>
                 <div className="text-xs font-bold text-gray-800">Concept Theory</div>
                 <div className="text-[11px] text-gray-500 mt-1">Positioning psychology &amp; storytelling</div>
+              <ul className="learning-points"><li>Personal identity, strengths, values &amp; goals</li><li>Unique Value Proposition (UVP) &amp; positioning</li><li>Brand voice, messaging &amp; storytelling frameworks</li><li>Online reputation &amp; search presence fundamentals</li></ul>
               </div>
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-brand-light mb-1">70%</div>
                 <div className="text-xs font-bold text-gray-800">Hands-On Practice</div>
                 <div className="text-[11px] text-gray-500 mt-1">Live profiles, design kits &amp; content launches</div>
+              <ul className="learning-points"><li>Optimise a professional LinkedIn profile &amp; content plan</li><li>Build your personal brand on Instagram with reels &amp; stories</li><li>Design visual brand assets in Canva</li><li>Launch a personal portfolio website &amp; content calendar</li></ul>
               </div>
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-indigo-600 mb-1">1 Month</div>
@@ -919,6 +807,194 @@ function PersonalBrandingCourse() {
             </div>
           </div>
         </section>
+        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start scroll-mt-20">
+          <h2 className="curriculum-title">Course Curriculum</h2>
+          {/* Left: Course Modules Accordion */}
+          <div className="flex flex-col items-center md:items-start">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Modules
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="flex flex-col gap-3 w-full">
+              {courseModules.map((module, idx) => (
+                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => toggleModuleAccordion(idx)}
+                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
+                  >
+                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
+                    <ChevronDown
+                      size={20}
+                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  <div
+                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
+                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
+                        <ul className="flex flex-col gap-2.5">
+                          {module.topics.map((topic, tIdx) => (
+                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
+                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
+                              <span>{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Course Overview */}
+          <div className="flex flex-col items-center md:items-start sticky top-28">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Overview
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
+              <p>
+                The Personal Branding Strategy Course in Coimbatore provides students and professionals with the skills needed to build a strong personal identity and professional online presence. This program helps learners understand personal branding techniques, digital platforms, and industry-relevant tools to develop and promote their personal brand effectively.
+              </p>
+              <p>
+                Topics covered in the program include personal brand development, LinkedIn profile optimization, social media branding, content creation, brand storytelling, audience engagement, professional networking, online reputation management, and digital marketing strategies.
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Award size={18} className="text-brand-light" />
+                  <span>ISO Certified</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <MonitorPlay size={18} className="text-brand-light" />
+                  <span>Online &amp; Offline Classes</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Briefcase size={18} className="text-brand-light" />
+                  <span>Placement Support</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Users size={18} className="text-brand-light" />
+                  <span>1:1 Doubt Clearing</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <a
+                  href="#enquire-now"
+                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+                >
+                  <span>Download Detailed Syllabus &amp; Enquire</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="mb-24 scroll-mt-20" id="career-opportunities">
+          <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm">
+            <div className="max-w-3xl mb-8">
+              <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                Career Opportunities
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
+                Career Opportunities After Completing Personal Branding Strategy Course in Coimbatore
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
+                Develop the creative and strategic skills required to build a personal brand, grow professional visibility, and explore career opportunities.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {careerRoles.map((role, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all flex items-center gap-3"
+                >
+                  <div className="w-8 h-8 rounded-xl bg-indigo-50 text-brand font-black text-xs flex items-center justify-center shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </div>
+                  <div className="text-xs sm:text-sm font-bold text-gray-900 leading-snug">
+                    {role.title}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <div className="course-outcomes-eligibility">
+        <section className="paired-outcomes">
+          <div className="bg-gradient-to-br from-indigo-950 via-brand to-[#15123d] text-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-white/10">
+            <span className="text-[11px] font-black tracking-widest text-indigo-300 uppercase bg-white/10 px-3 py-1 rounded-full">
+              What You Will Achieve
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mt-3 mb-8 text-white">
+              Outcomes of the Personal Branding Course
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {courseOutcomes.map((item) => (
+                <div
+                  key={item.num}
+                  className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-all"
+                >
+                  <div className="text-2xl font-black text-indigo-300 mb-2">{item.num}</div>
+                  <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="mb-24 scroll-mt-20" id="who-can-join">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              Open Eligibility &middot; Zero Prior Experience Needed
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
+              Who Can Join This Personal Branding Strategy Course?
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
+              The Personal Branding Strategy Course at Upsera Academy is suitable for anyone who wants to build a strong professional identity, improve their online presence, and showcase their skills. No prior knowledge of personal branding is required.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {whoCanJoin.map((w) => {
+              const IconComp = w.icon;
+              return (
+                <div
+                  key={w.num}
+                  className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs text-center flex flex-col items-center hover:shadow-md hover:border-brand/40 transition"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center mb-3">
+                    <IconComp size={22} />
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-black text-gray-900 mb-1">
+                    {w.title}
+                  </h3>
+                  <p className="text-[11px] text-gray-500 leading-tight font-medium">
+                    {w.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        </div>
 
         {/* Section: Student Success Stories (Matching Digital Marketing Layout) */}
         <section className="mb-24">
@@ -1071,63 +1147,9 @@ function PersonalBrandingCourse() {
         </section>
 
         {/* Section: Career Opportunities & Popular Roles */}
-        <section className="mb-24 scroll-mt-20" id="career-opportunities">
-          <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm">
-            <div className="max-w-3xl mb-8">
-              <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-                Career Opportunities
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
-                Career Opportunities After Completing Personal Branding Strategy Course in Coimbatore
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
-                Develop the creative and strategic skills required to build a personal brand, grow professional visibility, and explore career opportunities.
-              </p>
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {careerRoles.map((role, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all flex items-center gap-3"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-indigo-50 text-brand font-black text-xs flex items-center justify-center shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-gray-900 leading-snug">
-                    {role.title}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* Section: Outcomes of the Course (PDF Page 5) */}
-        <section className="mb-24">
-          <div className="bg-gradient-to-br from-indigo-950 via-brand to-[#15123d] text-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-white/10">
-            <span className="text-[11px] font-black tracking-widest text-indigo-300 uppercase bg-white/10 px-3 py-1 rounded-full">
-              What You Will Achieve
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mt-3 mb-8 text-white">
-              Outcomes of the Personal Branding Course
-            </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {courseOutcomes.map((item) => (
-                <div
-                  key={item.num}
-                  className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-all"
-                >
-                  <div className="text-2xl font-black text-indigo-300 mb-2">{item.num}</div>
-                  <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Section: Why Learn at Upsera Academy + Course Overview (PDF Pages 6-7) */}
         <section className="mb-24 scroll-mt-20" id="why-choose-us">
@@ -1169,101 +1191,7 @@ function PersonalBrandingCourse() {
         </section>
 
         {/* Section: Course Modules & Course Overview (Matching Digital Marketing Standard Layout) */}
-        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start scroll-mt-20">
-          {/* Left: Course Modules Accordion */}
-          <div className="flex flex-col items-center md:items-start">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Modules
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
 
-            <div className="flex flex-col gap-3 w-full">
-              {courseModules.map((module, idx) => (
-                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => toggleModuleAccordion(idx)}
-                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
-                  >
-                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
-                    <ChevronDown
-                      size={20}
-                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-
-                  <div
-                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
-                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
-                        <ul className="flex flex-col gap-2.5">
-                          {module.topics.map((topic, tIdx) => (
-                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
-                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
-                              <span>{topic}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right: Course Overview */}
-          <div className="flex flex-col items-center md:items-start sticky top-28">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Overview
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
-
-            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
-              <p>
-                The Personal Branding Strategy Course in Coimbatore provides students and professionals with the skills needed to build a strong personal identity and professional online presence. This program helps learners understand personal branding techniques, digital platforms, and industry-relevant tools to develop and promote their personal brand effectively.
-              </p>
-              <p>
-                Topics covered in the program include personal brand development, LinkedIn profile optimization, social media branding, content creation, brand storytelling, audience engagement, professional networking, online reputation management, and digital marketing strategies.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Award size={18} className="text-brand-light" />
-                  <span>ISO Certified</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <MonitorPlay size={18} className="text-brand-light" />
-                  <span>Online &amp; Offline Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Briefcase size={18} className="text-brand-light" />
-                  <span>Placement Support</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Users size={18} className="text-brand-light" />
-                  <span>1:1 Doubt Clearing</span>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <a
-                  href="#enquire-now"
-                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
-                >
-                  <span>Download Detailed Syllabus &amp; Enquire</span>
-                  <ArrowRight size={16} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Section: Tools & Technologies You Will Master (Standardized Dual-Row Marquee Showcase) */}
         <section className="mb-24 scroll-mt-20" id="tools-technologies">
@@ -1475,41 +1403,7 @@ function PersonalBrandingCourse() {
         </section>
 
         {/* Section: Who Can Join (PDF Page 17) */}
-        <section className="mb-24 scroll-mt-20" id="who-can-join">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-              Open Eligibility &middot; Zero Prior Experience Needed
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
-              Who Can Join This Personal Branding Strategy Course?
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
-              The Personal Branding Strategy Course at Upsera Academy is suitable for anyone who wants to build a strong professional identity, improve their online presence, and showcase their skills. No prior knowledge of personal branding is required.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {whoCanJoin.map((w) => {
-              const IconComp = w.icon;
-              return (
-                <div
-                  key={w.num}
-                  className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs text-center flex flex-col items-center hover:shadow-md hover:border-brand/40 transition"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center mb-3">
-                    <IconComp size={22} />
-                  </div>
-                  <h3 className="text-xs sm:text-sm font-black text-gray-900 mb-1">
-                    {w.title}
-                  </h3>
-                  <p className="text-[11px] text-gray-500 leading-tight font-medium">
-                    {w.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
 
         {/* Section: Certification (PDF Page 17) */}
         <section className="mb-24">
@@ -1913,6 +1807,109 @@ function PersonalBrandingCourse() {
 
       </div>
 
+      <section className="academy-overview">
+          <div className="max-w-7xl mx-auto px-4 md:px-12">
+            {/* Breadcrumb Navigation */}
+            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
+              <Link to="/" className="hover:text-brand font-medium">Home</Link>
+              <span>/</span>
+              <Link to="/courses" className="hover:text-brand font-medium">Courses</Link>
+              <span>/</span>
+              <span className="text-brand font-bold">Personal Branding Course in Coimbatore</span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Column: Heading & CTAs */}
+              <div className="lg:col-span-7 flex flex-col items-start text-left">
+
+
+
+
+
+
+                <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-6 font-medium max-w-2xl">
+                  Join Upsera Academy&apos;s Personal Branding Course in Coimbatore to develop a strong, professional personal brand identity in the digital world. Learn personal branding, content creation, LinkedIn optimisation, social media branding, and networking with professionals. Get hands-on training on building your brand, engaging with your target audience, and enhancing your professional growth.
+                </p>
+
+                {/* Highlight Bar (Strictly from PDF) */}
+                <div className="flex flex-wrap items-center gap-4 mb-8 bg-white/95 backdrop-blur-sm border border-gray-100 px-5 py-3 rounded-2xl shadow-sm">
+                  <div className="flex items-center gap-2 text-xs font-black text-brand">
+                    <Sparkles size={16} className="text-brand-light" />
+                    <span>30% Theory · 70% Practical · 1M Training + 2M Internship</span>
+                  </div>
+                  <div className="h-4 w-px bg-gray-200 hidden sm:block" />
+                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                    <Award size={16} className="text-brand-light" />
+                    <span>ISO 9001:2015 Certified Institute</span>
+                  </div>
+                </div>
+
+                {/* Action CTAs */}
+                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                  <a
+                    href="#enquire-now"
+                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
+                  >
+                    <span>Enquire Now</span>
+                    <ArrowRight size={18} />
+                  </a>
+                  <a
+                    href="tel:+919360514241"
+                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+                  >
+                    <Phone size={17} />
+                    <span>Contact Upsera Academy</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column: Clean Editorial Photo Showcase (PDF Content Only) */}
+              <div className="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
+                <div className="relative w-full max-w-[460px] rounded-[32px] overflow-hidden bg-white border-2 border-slate-200/90 shadow-2xl flex flex-col group">
+                  <div className="bg-gradient-to-r from-[#262262] to-[#36308a] px-5 py-3 flex items-center justify-between text-white">
+                    <span className="text-xs font-bold tracking-wide">Personal Branding Strategy</span>
+                    <span className="text-[10px] font-semibold text-indigo-100">Coimbatore</span>
+                  </div>
+
+                  {/* Hero Photography Frame */}
+                  <div className="relative overflow-hidden aspect-[16/11] bg-slate-100">
+                    <img
+                      src={personalBrandingHeroImg}
+                      alt="Personal Branding Course in Coimbatore at Upsera Academy"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent" />
+                  </div>
+
+                  {/* PDF Core Pillars Footer */}
+                  <div className="bg-white p-4 sm:p-5 text-left">
+                    <div className="text-[11px] text-gray-500 font-semibold mb-3">
+                      1 Month Training + 2 Months Real Project Internship
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-[11px] font-bold text-gray-700">
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>LinkedIn Optimization</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>Content Creation</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>Social Media Branding</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>AI Tools for Branding</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       <Footer />
     </div>
   );

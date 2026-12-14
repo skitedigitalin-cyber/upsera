@@ -1,3 +1,4 @@
+import MobileNavigation from '../components/MobileNavigation';
 import React, { useState, useEffect } from 'react';
 import { 
   Menu, 
@@ -1286,17 +1287,10 @@ function DigitalMarketingCourse() {
       <div className="brand-glow glow-4"></div>
 
       {/* Mobile Sidebar Menu */}
-      <div 
-        className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
-        onClick={() => setIsMobileMenuOpen(false)}
-      >
-        <div 
-          className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`} 
-          onClick={(e) => e.stopPropagation()}
-        >
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button 
+            <button aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)} 
               className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition"
             >
@@ -1317,8 +1311,7 @@ function DigitalMarketingCourse() {
               Enquire Now
             </a>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Top Header & Hero Area */}
       <div 
@@ -1332,7 +1325,7 @@ function DigitalMarketingCourse() {
         <header className="custom-header">
           <div className="logo-container">
             <Link to="/">
-              <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+              <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
             </Link>
           </div>
           <nav className="nav-pill hidden md:flex">
@@ -1342,10 +1335,11 @@ function DigitalMarketingCourse() {
             <Link to="/contact">Contact</Link>
           </nav>
           <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
             <a href="#enquire-now" className="btn-enroll hidden md:block">
               Enquire Now
             </a>
-            <button 
+            <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(true)} 
               className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition"
             >
@@ -1355,117 +1349,18 @@ function DigitalMarketingCourse() {
         </header>
 
         {/* Hero Section (Pages 1 & 2 of PDF) */}
-        <section className="relative w-full pt-4 pb-14 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
-            
-            {/* Breadcrumb Navigation */}
-            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
-              <Link to="/" className="hover:text-brand font-medium">Home</Link>
-              <span>/</span>
-              <Link to="/course" className="hover:text-brand font-medium">Courses</Link>
-              <span>/</span>
-              <span className="text-brand font-bold">Digital Marketing Course in Coimbatore</span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              {/* Left Column: Heading & CTAs */}
-              <div className="lg:col-span-7 flex flex-col items-start text-left">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand/5 border border-brand/15 text-brand text-xs font-black tracking-wider uppercase mb-4 shadow-xs">
-                  <Sparkles size={14} className="text-brand-light animate-pulse" />
-                  <span>Digital Marketing Training in Coimbatore</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black text-brand leading-[1.15] tracking-tight mb-4">
-                  Best AI Digital Marketing <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-brand-light to-indigo-600">Course in Coimbatore</span>
-                </h1>
-
-                <p className="text-lg sm:text-xl font-bold text-gray-800 mb-3">
-                  Learn Digital Marketing. Build your Career
-                </p>
-
-                <p className="text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed mb-6 font-medium max-w-2xl">
-                  Learn SEO, Google Ads, social media marketing and also relevant AI tools with the Best Digital Marketing Course in Coimbatore at Upsera Academy. Acquire strong practical skills to grow businesses online &amp; build your career.
-                </p>
-
-                {/* Rating & Highlight Bar */}
-                <div className="flex items-center gap-4 flex-wrap mb-7 bg-white/80 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/80 shadow-xs w-full sm:w-auto">
-                  <div className="flex items-center gap-1.5 pr-4 border-r border-slate-200">
-                    <div className="flex text-amber-400">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={16} fill="currentColor" />
-                      ))}
-                    </div>
-                    <span className="text-xs font-black text-gray-900">4.9/5</span>
-                    <span className="text-[11px] text-gray-500 font-semibold">(250+ Reviews)</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                    <Award size={16} className="text-brand-light" />
-                    <span>ISO 9001:2015 Certified Institute</span>
-                  </div>
-                </div>
-
-                {/* Action CTAs */}
-                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
-                  <a 
-                    href="#enquire-now"
-                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
-                  >
-                    <span>Enquire Now</span>
-                    <ArrowRight size={18} />
-                  </a>
-                  <a 
-                    href="tel:+919360514241"
-                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
-                  >
-                    <Phone size={17} />
-                    <span>Contact Upsera Academy</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Column: Visual Showcase */}
-              <div className="lg:col-span-5 relative flex justify-center items-center mt-6 lg:mt-0">
-                <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-[32px] overflow-hidden bg-gradient-to-b from-indigo-100/60 to-white border-2 border-white shadow-2xl flex items-end justify-center p-4">
-                  <img 
-                    src={boy2Img} 
-                    alt="Upsera Digital Marketing Learner" 
-                    className="w-full h-auto object-contain relative z-10 drop-shadow-xl" 
-                  />
-
-                  {/* Floating Trust Badge 1 */}
-                  <div className="absolute top-6 left-4 z-20 bg-white/95 backdrop-blur-md border border-slate-100 rounded-2xl p-3 shadow-lg flex items-center gap-3 animate-bounce [animation-duration:3s]">
-                    <div className="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-bold">
-                      <Zap size={20} />
-                    </div>
-                    <div>
-                      <div className="text-xs font-black text-gray-900">30% Theory · 70% Practical</div>
-                      <div className="text-[10px] text-gray-500 font-bold">Hands-on Ad Campaigns</div>
-                    </div>
-                  </div>
-
-                  {/* Floating Trust Badge 2 */}
-                  <div className="absolute bottom-8 right-4 z-20 bg-white/95 backdrop-blur-md border border-slate-100 rounded-2xl p-3.5 shadow-lg flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
-                      <Briefcase size={20} />
-                    </div>
-                    <div>
-                      <div className="text-xs font-black text-gray-900">1 Mo Training + 2 Mo Internship</div>
-                      <div className="text-[10px] text-brand-light font-bold">100% Placement Support</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
+        <section className="academy-banner">
+          <div className="academy-eyebrow">Digital Marketing Training in Coimbatore</div>
+          <h1>Best AI Digital Marketing Course in Coimbatore</h1>
+          <p>Learn Digital Marketing. Build your Career</p>
+          <span className="banner-notch-label"><span aria-hidden="true">✦</span> Course Overview</span>
         </section>
       </div>
 
       <main className="max-w-7xl mx-auto px-4 md:px-12 py-10">
         
         {/* Section 2: Our Learning Approach (Page 2) */}
-        <section className="mb-24 relative">
+        <section className="pdf-learning mb-24 relative">
           
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-12">
@@ -1734,6 +1629,361 @@ function DigitalMarketingCourse() {
           </div>
 
         </section>
+        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start">
+          <h2 className="curriculum-title">Course Curriculum</h2>
+
+          {/* Left: Course Modules Accordion */}
+          <div className="flex flex-col items-center md:items-start">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Modules
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="flex flex-col gap-3 w-full">
+              {courseModules.map((module, idx) => (
+                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
+                  {/* Accordion Header */}
+                  <button
+                    onClick={() => toggleModuleAccordion(idx)}
+                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
+                  >
+                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
+                    <ChevronDown
+                      size={20}
+                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  {/* Accordion Body */}
+                  <div
+                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
+                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
+                        <ul className="flex flex-col gap-2.5">
+                          {module.topics.map((topic, tIdx) => (
+                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
+                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
+                              <span>{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Course Overview */}
+          <div className="flex flex-col items-center md:items-start sticky top-28">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Overview
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
+              <p>
+                The digital marketing course training in coimbatore comprises all those concepts, techniques, and tools that may be used to market an organization through digital channels. Learn about the different concepts like SEO, AEO, GEO, Social Media Marketing, Google Ads, PPC Marketing, and Email Marketing to become a digital marketer.
+              </p>
+              <p>
+                This course will acquaint you with the concept of web analytics, artificial intelligence marketing tools, marketing campaign management, and performance evaluation. Due to practical exposure and live projects, you will learn to create marketing campaigns.
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Award size={18} className="text-brand-light" />
+                  <span>ISO Certified</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <MonitorPlay size={18} className="text-brand-light" />
+                  <span>Online & Offline Classes</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Briefcase size={18} className="text-brand-light" />
+                  <span>100% Placement Support</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Users size={18} className="text-brand-light" />
+                  <span>1:1 Doubt Clearing</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <a
+                  href="#enquire-now"
+                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+                >
+                  <span>Download Detailed Syllabus & Enquire</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </section>
+        <section className="mb-24 scroll-mt-20" id="career-opportunities">
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-brand text-xs font-black tracking-widest uppercase mb-3 shadow-2xs">
+              <Sparkles size={14} className="text-brand-light" />
+              <span>Career Pathways &amp; Industry Placement</span>
+            </div>
+            <div className="flex flex-col items-center mb-3">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight">
+                Career Opportunities After Completing Digital Marketing Course
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[180px] mt-1.5 object-contain" />
+            </div>
+            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-medium mb-4">
+              Explore high-demand career tracks our graduates step into across leading performance agencies in Coimbatore and remote multinational brands.
+            </p>
+
+            {/* Compact Single-Line Stats Pill Strip */}
+            <div className="inline-flex items-center justify-center gap-3 sm:gap-6 px-5 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-2xs flex-wrap">
+              <span className="flex items-center gap-1.5 font-bold text-brand">
+                <TrendingUp size={14} /> 45% YoY Demand Surge
+              </span>
+              <span className="text-slate-300 hidden sm:inline">•</span>
+              <span className="flex items-center gap-1.5 font-bold text-brand">
+                <Briefcase size={14} /> ₹4.5L – ₹8.5L Avg. Trajectory
+              </span>
+              <span className="text-slate-300 hidden sm:inline">•</span>
+              <span className="flex items-center gap-1.5 font-bold text-brand">
+                <Building2 size={14} /> 120+ Placement Partners
+              </span>
+            </div>
+          </div>
+
+          {/* Compact Category Filter Pills */}
+          <div className="flex items-center justify-start md:justify-center gap-1.5 overflow-x-auto pb-2 mb-6 no-scrollbar">
+            {careerFilterCategories.map((cat) => {
+              const isActive = selectedCareerCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => handleCareerCategorySelect(cat.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-brand text-white shadow-sm'
+                      : 'bg-white text-gray-600 border border-slate-200/90 hover:bg-slate-50 hover:text-brand'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Compact Master-Detail Career Cockpit (Low Height ~460px) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            {/* Left Column: Role Selector Directory (5 cols) */}
+            <div className="lg:col-span-5 flex flex-col gap-2 max-h-[440px] overflow-y-auto pr-1">
+              {filteredCareerRoles.map((role) => {
+                const RoleIcon = role.icon;
+                const isSelected = activeCareerRole.id === role.id;
+                return (
+                  <button
+                    key={role.id}
+                    onClick={() => setActiveCareerRoleId(role.id)}
+                    className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
+                      isSelected
+                        ? 'bg-brand text-white border-brand shadow-md scale-[1.01]'
+                        : 'bg-white text-gray-800 border-slate-200/80 hover:bg-slate-50 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                        isSelected ? 'bg-white/15 text-white' : 'bg-indigo-50 text-brand'
+                      }`}>
+                        <RoleIcon size={18} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs sm:text-sm font-bold truncate">
+                          {role.title}
+                        </div>
+                        <div className={`text-[10px] truncate ${isSelected ? 'text-indigo-200' : 'text-gray-400'}`}>
+                          {role.level}
+                        </div>
+                      </div>
+                    </div>
+                    <span className={`text-[11px] font-black px-2 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
+                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-brand'
+                    }`}>
+                      {role.salary.split(' ')[0]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Selected Role Dossier (7 cols) */}
+            <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden">
+              {/* Top Accent line */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand via-indigo-500 to-brand-light" />
+
+              <div>
+                {/* Top Badges */}
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-[11px] font-bold text-brand bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md">
+                    {activeCareerRole.level}
+                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-brand bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                    <Sparkles size={11} className="text-brand-light" />
+                    {activeCareerRole.highlight}
+                  </span>
+                </div>
+
+                {/* Title + Salary */}
+                <div className="flex items-baseline justify-between gap-4 mb-3 flex-wrap">
+                  <h3 className="text-xl sm:text-2xl font-black text-gray-900 leading-tight">
+                    {activeCareerRole.title}
+                  </h3>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-brand font-black text-xs border border-indigo-100">
+                    <Briefcase size={13} />
+                    <span>{activeCareerRole.salary}</span>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium mb-4">
+                  {activeCareerRole.desc}
+                </p>
+
+                {/* Core Tools */}
+                <div className="mb-4">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
+                    Key Tools &amp; Competencies
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeCareerRole.tools.map((t, idx) => (
+                      <span key={idx} className="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Hiring Demand & CTA */}
+              <div className="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-xs text-slate-700 font-semibold">
+                  <BadgeCheck size={16} className="text-brand shrink-0" />
+                  <span className="text-[11px] sm:text-xs">{activeCareerRole.hiringFact}</span>
+                </div>
+                <a
+                  href="#enquire-now"
+                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-brand hover:bg-brand-light text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 shrink-0"
+                >
+                  <span>Prepare for This Role</span>
+                  <ArrowRight size={13} />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Compact 1-Line Guidance Callout Strip */}
+          <div className="mt-6 py-3 px-5 rounded-2xl bg-gradient-to-r from-brand to-indigo-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+            <div className="flex items-center gap-2 text-xs font-medium text-center sm:text-left">
+              <UserCheck size={16} className="text-indigo-300 shrink-0 hidden sm:inline" />
+              <span>Unsure which marketing track fits your profile? Get personalized 1:1 career counseling with senior mentors.</span>
+            </div>
+            <a
+              href="#enquire-now"
+              className="px-4 py-1.5 rounded-lg bg-white text-brand hover:bg-indigo-50 font-bold text-xs whitespace-nowrap transition-all shadow-2xs shrink-0"
+            >
+              Book Free 1:1 Call &rarr;
+            </a>
+          </div>
+        </section>
+        <div className="course-outcomes-eligibility">
+        <section className="paired-outcomes">
+          <div className="bg-slate-900 text-white rounded-[32px] p-6 sm:p-10 md:p-14 relative overflow-hidden">
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-black tracking-widest uppercase mb-3">
+                <Target size={14} />
+                <span>Measurable Capabilities</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-3">
+                Outcomes of the Course
+              </h2>
+              <p className="text-slate-300 text-xs sm:text-sm font-medium">
+                By completing the AI Digital Marketing training at Upsera Academy, every student achieves six definite practical milestones:
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              {courseOutcomes.map((outcome, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 flex items-start gap-3.5 hover:bg-white/10 transition"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
+                    {outcome}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="mb-24 scroll-mt-20" id="who-can-join">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-brand text-xs font-black tracking-widest uppercase mb-3 shadow-2xs">
+              <Sparkles size={14} className="text-brand-light" />
+              <span>Target Audience</span>
+            </div>
+            <div className="flex flex-col items-center mb-3">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight text-center">
+                Who Can Join This digital marketing training in coimbatore ?
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[180px] mt-1.5 object-contain" />
+            </div>
+            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-medium">
+              The best Digital Marketing Course in Coimbatore at Upsera Academy is designed for anyone who wants to develop practical marketing skills and explore career opportunities in the digital industry.
+            </p>
+          </div>
+
+          <div className="max-w-5xl mx-auto px-4 sm:px-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.5">
+              {whoCanJoinList.map((item) => {
+                const ItemIcon = item.icon;
+                return (
+                  <div
+                    key={item.num}
+                    className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-brand/40 transition-all duration-200 flex items-start gap-4 group hover:-translate-y-0.5"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors duration-200 shadow-2xs mt-0.5">
+                      <ItemIcon size={22} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-[11px] font-black text-indigo-400 bg-indigo-50 px-2 py-0.5 rounded">
+                          {item.num}
+                        </span>
+                        <h3 className="text-base font-extrabold text-gray-900 group-hover:text-brand transition-colors">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="text-xs text-gray-500 font-medium leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        </div>
 
         {/* Section 3: Student Success Stories (Page 3 of PDF) */}
         <section className="mb-24">
@@ -2215,214 +2465,9 @@ function DigitalMarketingCourse() {
         </section>
 
         {/* Section 7: Popular Career Roles & Career Pathways (Page 5) - Compact Master-Detail Navigator */}
-        <section className="mb-24 scroll-mt-20" id="career-opportunities">
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-brand text-xs font-black tracking-widest uppercase mb-3 shadow-2xs">
-              <Sparkles size={14} className="text-brand-light" />
-              <span>Career Pathways &amp; Industry Placement</span>
-            </div>
-            <div className="flex flex-col items-center mb-3">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight">
-                Career Opportunities After Completing Digital Marketing Course
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[180px] mt-1.5 object-contain" />
-            </div>
-            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-medium mb-4">
-              Explore high-demand career tracks our graduates step into across leading performance agencies in Coimbatore and remote multinational brands.
-            </p>
 
-            {/* Compact Single-Line Stats Pill Strip */}
-            <div className="inline-flex items-center justify-center gap-3 sm:gap-6 px-5 py-2 rounded-full bg-slate-50 border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-2xs flex-wrap">
-              <span className="flex items-center gap-1.5 font-bold text-brand">
-                <TrendingUp size={14} /> 45% YoY Demand Surge
-              </span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5 font-bold text-brand">
-                <Briefcase size={14} /> ₹4.5L – ₹8.5L Avg. Trajectory
-              </span>
-              <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="flex items-center gap-1.5 font-bold text-brand">
-                <Building2 size={14} /> 120+ Placement Partners
-              </span>
-            </div>
-          </div>
 
-          {/* Compact Category Filter Pills */}
-          <div className="flex items-center justify-start md:justify-center gap-1.5 overflow-x-auto pb-2 mb-6 no-scrollbar">
-            {careerFilterCategories.map((cat) => {
-              const isActive = selectedCareerCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => handleCareerCategorySelect(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-brand text-white shadow-sm'
-                      : 'bg-white text-gray-600 border border-slate-200/90 hover:bg-slate-50 hover:text-brand'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
 
-          {/* Compact Master-Detail Career Cockpit (Low Height ~460px) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            {/* Left Column: Role Selector Directory (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col gap-2 max-h-[440px] overflow-y-auto pr-1">
-              {filteredCareerRoles.map((role) => {
-                const RoleIcon = role.icon;
-                const isSelected = activeCareerRole.id === role.id;
-                return (
-                  <button
-                    key={role.id}
-                    onClick={() => setActiveCareerRoleId(role.id)}
-                    className={`p-3 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
-                      isSelected
-                        ? 'bg-brand text-white border-brand shadow-md scale-[1.01]'
-                        : 'bg-white text-gray-800 border-slate-200/80 hover:bg-slate-50 hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-white/15 text-white' : 'bg-indigo-50 text-brand'
-                      }`}>
-                        <RoleIcon size={18} />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-bold truncate">
-                          {role.title}
-                        </div>
-                        <div className={`text-[10px] truncate ${isSelected ? 'text-indigo-200' : 'text-gray-400'}`}>
-                          {role.level}
-                        </div>
-                      </div>
-                    </div>
-                    <span className={`text-[11px] font-black px-2 py-0.5 rounded-md whitespace-nowrap shrink-0 ${
-                      isSelected ? 'bg-white/20 text-white' : 'bg-slate-100 text-brand'
-                    }`}>
-                      {role.salary.split(' ')[0]}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right Column: Selected Role Dossier (7 cols) */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm flex flex-col justify-between relative overflow-hidden">
-              {/* Top Accent line */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand via-indigo-500 to-brand-light" />
-
-              <div>
-                {/* Top Badges */}
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-bold text-brand bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md">
-                    {activeCareerRole.level}
-                  </span>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-brand bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-md flex items-center gap-1">
-                    <Sparkles size={11} className="text-brand-light" />
-                    {activeCareerRole.highlight}
-                  </span>
-                </div>
-
-                {/* Title + Salary */}
-                <div className="flex items-baseline justify-between gap-4 mb-3 flex-wrap">
-                  <h3 className="text-xl sm:text-2xl font-black text-gray-900 leading-tight">
-                    {activeCareerRole.title}
-                  </h3>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-brand font-black text-xs border border-indigo-100">
-                    <Briefcase size={13} />
-                    <span>{activeCareerRole.salary}</span>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium mb-4">
-                  {activeCareerRole.desc}
-                </p>
-
-                {/* Core Tools */}
-                <div className="mb-4">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">
-                    Key Tools &amp; Competencies
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeCareerRole.tools.map((t, idx) => (
-                      <span key={idx} className="text-[11px] font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Hiring Demand & CTA */}
-              <div className="pt-3.5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs text-slate-700 font-semibold">
-                  <BadgeCheck size={16} className="text-brand shrink-0" />
-                  <span className="text-[11px] sm:text-xs">{activeCareerRole.hiringFact}</span>
-                </div>
-                <a
-                  href="#enquire-now"
-                  className="w-full sm:w-auto px-4 py-2 rounded-xl bg-brand hover:bg-brand-light text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 shrink-0"
-                >
-                  <span>Prepare for This Role</span>
-                  <ArrowRight size={13} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Compact 1-Line Guidance Callout Strip */}
-          <div className="mt-6 py-3 px-5 rounded-2xl bg-gradient-to-r from-brand to-indigo-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
-            <div className="flex items-center gap-2 text-xs font-medium text-center sm:text-left">
-              <UserCheck size={16} className="text-indigo-300 shrink-0 hidden sm:inline" />
-              <span>Unsure which marketing track fits your profile? Get personalized 1:1 career counseling with senior mentors.</span>
-            </div>
-            <a
-              href="#enquire-now"
-              className="px-4 py-1.5 rounded-lg bg-white text-brand hover:bg-indigo-50 font-bold text-xs whitespace-nowrap transition-all shadow-2xs shrink-0"
-            >
-              Book Free 1:1 Call &rarr;
-            </a>
-          </div>
-        </section>
-
-        {/* Section 8: Outcomes of the Course (Pages 5 & 6) */}
-        <section className="mb-24">
-          <div className="bg-slate-900 text-white rounded-[32px] p-6 sm:p-10 md:p-14 relative overflow-hidden">
-            <div className="max-w-3xl mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-black tracking-widest uppercase mb-3">
-                <Target size={14} />
-                <span>Measurable Capabilities</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-3">
-                Outcomes of the Course
-              </h2>
-              <p className="text-slate-300 text-xs sm:text-sm font-medium">
-                By completing the AI Digital Marketing training at Upsera Academy, every student achieves six definite practical milestones:
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              {courseOutcomes.map((outcome, idx) => (
-                <div 
-                  key={idx} 
-                  className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 flex items-start gap-3.5 hover:bg-white/10 transition"
-                >
-                  <span className="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-                    {idx + 1}
-                  </span>
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
-                    {outcome}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Section 9: Why Learn at Upsera Academy & Why Choose Us? (Page 7) - Agency-First Master-Detail Studio */}
         <section className="mb-24 scroll-mt-20" id="why-choose-us">
@@ -2570,104 +2615,7 @@ function DigitalMarketingCourse() {
 
         {/* Section 10: Course Modules & Course Overview (Pages 8-12) */}
         {/* Exactly Matching Upsera Standard Layout */}
-        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start">
-          
-          {/* Left: Course Modules Accordion */}
-          <div className="flex flex-col items-center md:items-start">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Modules
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
 
-            <div className="flex flex-col gap-3 w-full">
-              {courseModules.map((module, idx) => (
-                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
-                  {/* Accordion Header */}
-                  <button
-                    onClick={() => toggleModuleAccordion(idx)}
-                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
-                  >
-                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
-                    <ChevronDown 
-                      size={20} 
-                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`} 
-                    />
-                  </button>
-
-                  {/* Accordion Body */}
-                  <div 
-                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
-                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
-                        <ul className="flex flex-col gap-2.5">
-                          {module.topics.map((topic, tIdx) => (
-                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
-                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
-                              <span>{topic}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right: Course Overview */}
-          <div className="flex flex-col items-center md:items-start sticky top-28">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Overview
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
-
-            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
-              <p>
-                The digital marketing course training in coimbatore comprises all those concepts, techniques, and tools that may be used to market an organization through digital channels. Learn about the different concepts like SEO, AEO, GEO, Social Media Marketing, Google Ads, PPC Marketing, and Email Marketing to become a digital marketer.
-              </p>
-              <p>
-                This course will acquaint you with the concept of web analytics, artificial intelligence marketing tools, marketing campaign management, and performance evaluation. Due to practical exposure and live projects, you will learn to create marketing campaigns.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Award size={18} className="text-brand-light" />
-                  <span>ISO Certified</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <MonitorPlay size={18} className="text-brand-light" />
-                  <span>Online & Offline Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Briefcase size={18} className="text-brand-light" />
-                  <span>100% Placement Support</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Users size={18} className="text-brand-light" />
-                  <span>1:1 Doubt Clearing</span>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <a 
-                  href="#enquire-now" 
-                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
-                >
-                  <span>Download Detailed Syllabus & Enquire</span>
-                  <ArrowRight size={16} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </section>
 
         {/* Section 11: Tools & Technologies Mastered (Pages 12 & 13) */}
         {/* Redesigned: Unified Interactive Agency Tech Command Studio (NO PASSIVE TICKER!) */}
@@ -3474,54 +3422,7 @@ function DigitalMarketingCourse() {
         </section>
 
         {/* Section 15: Who Can Join This Course? (Page 16 of Client Syllabus) */}
-        <section className="mb-24 scroll-mt-20" id="who-can-join">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-brand text-xs font-black tracking-widest uppercase mb-3 shadow-2xs">
-              <Sparkles size={14} className="text-brand-light" />
-              <span>Target Audience</span>
-            </div>
-            <div className="flex flex-col items-center mb-3">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight text-center">
-                Who Can Join This digital marketing training in coimbatore ?
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[180px] mt-1.5 object-contain" />
-            </div>
-            <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-medium">
-              The best Digital Marketing Course in Coimbatore at Upsera Academy is designed for anyone who wants to develop practical marketing skills and explore career opportunities in the digital industry.
-            </p>
-          </div>
 
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.5">
-              {whoCanJoinList.map((item) => {
-                const ItemIcon = item.icon;
-                return (
-                  <div
-                    key={item.num}
-                    className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-brand/40 transition-all duration-200 flex items-start gap-4 group hover:-translate-y-0.5"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors duration-200 shadow-2xs mt-0.5">
-                      <ItemIcon size={22} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[11px] font-black text-indigo-400 bg-indigo-50 px-2 py-0.5 rounded">
-                          {item.num}
-                        </span>
-                        <h3 className="text-base font-extrabold text-gray-900 group-hover:text-brand transition-colors">
-                          {item.title}
-                        </h3>
-                      </div>
-                      <p className="text-xs text-gray-500 font-medium leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
         {/* Section 16: Certification (Pages 18 & 19) */}
         <section className="mb-24">
@@ -3929,6 +3830,104 @@ function DigitalMarketingCourse() {
 
       </main>
 
+      <section className="academy-overview">
+          <div className="max-w-7xl mx-auto px-4 md:px-12">
+
+            {/* Breadcrumb Navigation */}
+            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
+              <Link to="/" className="hover:text-brand font-medium">Home</Link>
+              <span>/</span>
+              <Link to="/course" className="hover:text-brand font-medium">Courses</Link>
+              <span>/</span>
+              <span className="text-brand font-bold">Digital Marketing Course in Coimbatore</span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+              {/* Left Column: Heading & CTAs */}
+              <div className="lg:col-span-7 flex flex-col items-start text-left">
+
+
+
+
+
+
+                <p className="text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed mb-6 font-medium max-w-2xl">
+                  Learn SEO, Google Ads, social media marketing and also relevant AI tools with the Best Digital Marketing Course in Coimbatore at Upsera Academy. Acquire strong practical skills to grow businesses online &amp; build your career.
+                </p>
+
+                {/* Rating & Highlight Bar */}
+                <div className="flex items-center gap-4 flex-wrap mb-7 bg-white/80 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/80 shadow-xs w-full sm:w-auto">
+                  <div className="flex items-center gap-1.5 pr-4 border-r border-slate-200">
+                    <div className="flex text-amber-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={16} fill="currentColor" />
+                      ))}
+                    </div>
+                    <span className="text-xs font-black text-gray-900">4.9/5</span>
+                    <span className="text-[11px] text-gray-500 font-semibold">(250+ Reviews)</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                    <Award size={16} className="text-brand-light" />
+                    <span>ISO 9001:2015 Certified Institute</span>
+                  </div>
+                </div>
+
+                {/* Action CTAs */}
+                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                  <a
+                    href="#enquire-now"
+                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
+                  >
+                    <span>Enquire Now</span>
+                    <ArrowRight size={18} />
+                  </a>
+                  <a
+                    href="tel:+919360514241"
+                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+                  >
+                    <Phone size={17} />
+                    <span>Contact Upsera Academy</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column: Visual Showcase */}
+              <div className="lg:col-span-5 relative flex justify-center items-center mt-6 lg:mt-0">
+                <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-[32px] overflow-hidden bg-gradient-to-b from-indigo-100/60 to-white border-2 border-white shadow-2xl flex items-end justify-center p-4">
+                  <img
+                    src={boy2Img}
+                    alt="Upsera Digital Marketing Learner"
+                    className="w-full h-auto object-contain relative z-10 drop-shadow-xl"
+                  />
+
+                  {/* Floating Trust Badge 1 */}
+                  <div className="absolute top-6 left-4 z-20 bg-white/95 backdrop-blur-md border border-slate-100 rounded-2xl p-3 shadow-lg flex items-center gap-3 animate-bounce [animation-duration:3s]">
+                    <div className="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-bold">
+                      <Zap size={20} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-black text-gray-900">30% Theory · 70% Practical</div>
+                      <div className="text-[10px] text-gray-500 font-bold">Hands-on Ad Campaigns</div>
+                    </div>
+                  </div>
+
+                  {/* Floating Trust Badge 2 */}
+                  <div className="absolute bottom-8 right-4 z-20 bg-white/95 backdrop-blur-md border border-slate-100 rounded-2xl p-3.5 shadow-lg flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+                      <Briefcase size={20} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-black text-gray-900">1 Mo Training + 2 Mo Internship</div>
+                      <div className="text-[10px] text-brand-light font-bold">100% Placement Support</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
       <Footer />
 
       {/* Floating 1 To 1 Call Button */}

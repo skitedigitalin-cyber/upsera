@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
+import './PublicDesign.css';
 import Course from './pages/Course';
 import DigitalMarketingCourse from './pages/DigitalMarketingCourse';
 import FullStackCourse from './pages/FullStackCourse';
@@ -48,7 +49,7 @@ const TrailingSlashEnforcer = () => {
 
 const FloatingActionsWrapper = () => {
   const location = useLocation();
-  // Don't show floating actions on admin pages
+  // Floating actions are available on public pages.
   if (location.pathname.startsWith('/admin')) return null;
   return <FloatingActions />;
 };
@@ -61,25 +62,25 @@ function App() {
       <ScrollToTop />
       <Routes>
         {/* Public Routes */}
-        <Route path="/" element={<Home />} />
-        <Route path="/course" element={<Course />} />
-        <Route path="/courses" element={<Course />} />
-        <Route path="/digital-marketing-course-in-coimbatore/" element={<DigitalMarketingCourse />} />
+        <Route path="/" element={<div className="pdf-public pdf-home"><Home /></div>} />
+        <Route path="/course" element={<div className="pdf-public pdf-catalog"><Course /></div>} />
+        <Route path="/courses" element={<div className="pdf-public pdf-catalog"><Course /></div>} />
+        <Route path="/digital-marketing-course-in-coimbatore/" element={<div className="pdf-public pdf-course-detail"><DigitalMarketingCourse /></div>} />
         <Route path="/course/digital-marketing" element={<Navigate to="/digital-marketing-course-in-coimbatore/" replace />} />
-        <Route path="/full-stack-course-in-coimbatore/" element={<FullStackCourse />} />
+        <Route path="/full-stack-course-in-coimbatore/" element={<div className="pdf-public pdf-course-detail"><FullStackCourse /></div>} />
         <Route path="/course/full-stack" element={<Navigate to="/full-stack-course-in-coimbatore/" replace />} />
-        <Route path="/video-editing-course-in-coimbatore/" element={<VideoEditingCourse />} />
+        <Route path="/video-editing-course-in-coimbatore/" element={<div className="pdf-public pdf-course-detail"><VideoEditingCourse /></div>} />
         <Route path="/course/video-editing" element={<Navigate to="/video-editing-course-in-coimbatore/" replace />} />
-        <Route path="/personal-branding-strategy-course-in-coimbatore/" element={<PersonalBrandingCourse />} />
+        <Route path="/personal-branding-strategy-course-in-coimbatore/" element={<div className="pdf-public pdf-course-detail"><PersonalBrandingCourse /></div>} />
         <Route path="/course/personal-branding" element={<Navigate to="/personal-branding-strategy-course-in-coimbatore/" replace />} />
-        <Route path="/app-development-course-in-coimbatore/" element={<AppDevelopmentCourse />} />
+        <Route path="/app-development-course-in-coimbatore/" element={<div className="pdf-public pdf-course-detail"><AppDevelopmentCourse /></div>} />
         <Route path="/course/app-development" element={<Navigate to="/app-development-course-in-coimbatore/" replace />} />
-        <Route path="/ui-ux-designer-course-in-coimbatore/" element={<UiUxCourse />} />
+        <Route path="/ui-ux-designer-course-in-coimbatore/" element={<div className="pdf-public pdf-course-detail"><UiUxCourse /></div>} />
         <Route path="/course/ui-ux" element={<Navigate to="/ui-ux-designer-course-in-coimbatore/" replace />} />
-        <Route path="/graphic-design-course-in-coimbatore/" element={<GraphicDesignCourse />} />
+        <Route path="/graphic-design-course-in-coimbatore/" element={<div className="pdf-public pdf-course-detail"><GraphicDesignCourse /></div>} />
         <Route path="/course/graphic-design" element={<Navigate to="/graphic-design-course-in-coimbatore/" replace />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<div className="pdf-public pdf-about"><About /></div>} />
+        <Route path="/contact" element={<div className="pdf-public pdf-contact"><Contact /></div>} />
         
         {/* Admin Login Route */}
         <Route path="/admin" element={<AdminLogin />} />

@@ -1,3 +1,4 @@
+import MobileNavigation from '../components/MobileNavigation';
 import React, { useState, useRef, useEffect } from 'react';
 import { 
   GraduationCap, 
@@ -6,7 +7,6 @@ import {
   TrendingUp, 
   Menu, 
   X, 
-  Play, 
   Star, 
   CheckCircle2, 
   ArrowRight, 
@@ -214,7 +214,6 @@ const successStoriesData = [
     tag: 'Placed at Top Studio',
     track: 'UI/UX Design',
     image: '/achievers/pandi.jpg',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     quote: 'Mastered Figma auto-layout and design systems, cracked product design interviews in 90 days.'
   },
   {
@@ -224,7 +223,6 @@ const successStoriesData = [
     tag: 'Placed as Web Engineer',
     track: 'Web Engineering',
     image: '/achievers/franklin.jpg',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     quote: 'Built full production web applications in Upsera practical labs with mentor reviews.'
   },
   {
@@ -234,7 +232,6 @@ const successStoriesData = [
     tag: 'Hired at Accenture',
     track: 'Personal Branding',
     image: '/achievers/bhuvana.jpg',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     quote: 'Practical brand storytelling and digital growth strategies helped me secure a role at Accenture.'
   },
   {
@@ -244,7 +241,6 @@ const successStoriesData = [
     tag: 'Hired at Fu-glide',
     track: 'SEO Strategy',
     image: '/achievers/minnikodi.jpg',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     quote: 'Learned hands-on keyword ranking and technical SEO audits on live commercial websites.'
   },
   {
@@ -254,7 +250,6 @@ const successStoriesData = [
     tag: 'Placed in 45 Days',
     track: 'Digital Marketing',
     image: '/about-hero-girl.jpg',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     quote: 'Executed live Google Ad campaigns and ROI optimization with 1-on-1 mentor guidance.'
   },
   {
@@ -264,7 +259,6 @@ const successStoriesData = [
     tag: 'Placed at Tech Startup',
     track: 'Full Stack Dev',
     image: '/boy.png',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     quote: 'Building full stack web apps with React and MongoDB gave me the portfolio to stand out.'
   },
   {
@@ -274,7 +268,6 @@ const successStoriesData = [
     tag: 'Placed at Media Studio',
     track: 'Video Editing',
     image: '/boy2.png',
-    videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     quote: 'Video editing workflows and color grading drills helped me build an outstanding reel.'
   }
 ];
@@ -732,6 +725,11 @@ function Home() {
   const [selectedCourseForForm, setSelectedCourseForForm] = useState('Digital Marketing');
   const [expandedCourseId, setExpandedCourseId] = useState(null);
   const [activeVideo, setActiveVideo] = useState(null);
+  const storyDialog = useRef(null);
+  useEffect(() => {
+    if (activeVideo && !storyDialog.current.open) storyDialog.current.showModal();
+  }, [activeVideo]);
+
   const [formStatus, setFormStatus] = useState('idle');
   const sliderRef = useRef(null);
   const [currentVideoIndex, setCurrentVideoIndex] = useState(successStoriesData.length);
@@ -952,11 +950,10 @@ function Home() {
       <div className="brand-glow glow-4"></div>
 
       {/* Mobile Sidebar Menu */}
-      <div className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setIsMobileMenuOpen(false)}>
-        <div className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`} onClick={(e) => e.stopPropagation()}>
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button onClick={() => setIsMobileMenuOpen(false)} className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition">
+            <button aria-label="Close menu" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition">
               <X size={24} />
             </button>
           </div>
@@ -970,14 +967,13 @@ function Home() {
               Enroll Now
             </a>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Header */}
       <header className="custom-header">
         <div className="logo-container">
           <Link to="/">
-            <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+            <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
           </Link>
         </div>
         <nav className="nav-pill hidden md:flex">
@@ -987,267 +983,53 @@ function Home() {
           <Link to="/contact">Contact</Link>
         </nav>
         <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
           <a href="#enroll" className="btn-enroll hidden md:block">
             Enroll Now
           </a>
-          <button onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition">
+          <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition">
             <Menu size={28} />
           </button>
         </div>
       </header>
 
       {/* Hero Section - 2-Column Split Layout */}
-      <section className="relative z-10 overflow-hidden max-w-7xl mx-auto px-6 sm:px-8 md:px-12 pt-6 pb-12 md:py-16 min-h-[calc(100vh-100px)] flex items-center">
-        <div className="hero-bg-grid"></div>
-
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
-          
-          {/* Left Column: Heading, Details & CTAs */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left z-20">
-            
-            {/* Top Announcement Pill */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand/5 border border-brand/15 text-brand text-xs sm:text-sm font-bold uppercase tracking-wider mb-5 animate-[fadeIn_0.8s_ease-out]">
-              <Sparkles size={15} className="text-brand-light" />
-              <span>YOUR FUTURE STARTS WITH THE RIGHT SKILLS</span>
-            </div>
-
-            {/* Hero Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[50px] xl:text-[56px] font-black text-brand leading-[1.12] tracking-tight mb-5 animate-[fadeInUp_1s_ease-out]">
-              Learn Practical Skills.<br className="hidden sm:inline" />{' '}
-              <span className="text-brand-light">Create Your Future</span><br className="hidden sm:inline" />{' '}
-              with Upsera Academy.
-            </h1>
-
-            {/* Subtitle / Description */}
-            <p className="text-gray-600 text-base sm:text-lg leading-relaxed max-w-xl mb-8 font-normal animate-[fadeInUp_1.2s_ease-out]">
-              Discover practical training, hands-on projects &amp; career-focused learning designed to help you develop new Technology and marketing skills, grow your confidence &amp; also prepare for professional opportunities.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8 sm:mb-10 w-full animate-[fadeInUp_1.3s_ease-out]">
-              <a 
-                href="#courses"
-                className="bg-brand hover:bg-brand-light text-white font-bold py-3.5 sm:py-4 px-8 rounded-full shadow-[0_10px_25px_rgba(38,34,98,0.25)] hover:shadow-[0_15px_30px_rgba(38,34,98,0.35)] transition-all transform hover:-translate-y-0.5 flex items-center gap-2.5 text-sm sm:text-base cursor-pointer"
-              >
-                <span>Explore Your Path</span>
-                <ArrowRight size={18} />
-              </a>
-              <a 
-                href="tel:+918754281434"
-                className="bg-white hover:bg-gray-50 text-brand font-bold py-3.5 sm:py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all transform hover:-translate-y-0.5 flex items-center gap-2.5 text-sm sm:text-base"
-              >
-                <Phone size={18} className="text-brand" />
-                <span>Talk to Our Team</span>
-                <span className="text-xs text-gray-500 font-semibold">(+91 8754281434)</span>
-              </a>
-            </div>
-
-            {/* Trust Highlights */}
-            <div className="pt-6 border-t border-gray-100 flex flex-wrap items-center justify-center lg:justify-start gap-5 sm:gap-8 text-left w-full animate-[fadeInUp_1.4s_ease-out]">
-              <div className="flex items-center gap-3">
-                <div className="flex -space-x-2">
-                  <div className="inline-block h-8 w-8 rounded-full ring-2 ring-white bg-brand text-white flex items-center justify-center font-bold text-[10px]">99%</div>
-                  <div className="inline-block h-8 w-8 rounded-full ring-2 ring-white bg-brand-light text-white flex items-center justify-center font-bold text-[10px]">10K</div>
-                  <div className="inline-block h-8 w-8 rounded-full ring-2 ring-white bg-indigo-500 text-white flex items-center justify-center font-bold text-[10px]">4.9★</div>
-                </div>
-                <div>
-                  <div className="flex items-center text-amber-400 gap-0.5 text-xs">
-                    {'★★★★★'}
-                    <span className="font-bold text-gray-800 ml-1">4.9/5</span>
-                  </div>
-                  <span className="text-[11px] text-gray-500 font-semibold">10,000+ Students Trained</span>
-                </div>
-              </div>
-
-              <div className="h-6 w-px bg-gray-200 hidden sm:block"></div>
-
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50/80 border border-indigo-100/80 text-xs sm:text-sm font-bold text-gray-800 shadow-sm">
-                <CheckCircle2 size={15} className="text-brand shrink-0" />
-                <span>30% Theory</span>
-                <span className="text-indigo-300">·</span>
-                <span className="text-brand font-black">70% Practical</span>
-              </div>
-            </div>
-
+      <section className="academy-masthead">
+        <div className="masthead-word" aria-hidden="true">UPSERA</div>
+        <div className="masthead-copy">
+          <span className="academy-eyebrow">Your Future Starts With <b>The Right Skills</b></span>
+          <h1>Learn Practical Skills.<br />Create Your Future<br />with Upsera Academy.</h1>
+          <p>Discover practical training, hands-on projects &amp; career-focused learning designed to help you develop new Technology and marketing skills, grow your confidence &amp; also prepare for professional opportunities.</p>
+          <div className="masthead-actions">
+            <a href="#courses">Explore Your Path <ArrowRight size={18} /></a>
+            <a href="tel:+918754281434">Talk to Our Team (+91 8754281434)</a>
           </div>
-
-          {/* Right Column: Generated Studying Student Visual */}
-          <div className="lg:col-span-5 relative flex items-center justify-center mt-8 lg:mt-0">
-            {/* Ambient circular backdrop glow */}
-            <div className="absolute w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] rounded-full bg-gradient-to-tr from-brand/20 via-brand-light/15 to-indigo-100/50 filter blur-3xl -z-10 pointer-events-none"></div>
-
-            {/* Decorative Orbit Ring */}
-            <div className="absolute w-[270px] h-[270px] sm:w-[380px] sm:h-[380px] rounded-full border border-brand/15 border-dashed animate-[spin_50s_linear_infinite] -z-10 pointer-events-none"></div>
-
-            {/* Student Visual Container */}
-            <div className="relative w-full max-w-[360px] sm:max-w-[420px] mx-auto flex items-end justify-center p-2 group">
-              <div className="relative z-10 rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(38,34,98,0.18)] border-4 border-white bg-gradient-to-b from-indigo-50/50 to-white">
-                <img 
-                  src="/hero-student.png" 
-                  alt="Upsera Student Studying" 
-                  className="w-full h-auto max-h-[440px] sm:max-h-[480px] object-cover object-top transition duration-500 group-hover:scale-105"
-                />
-              </div>
-
-              {/* Floating Badge 1 - Top Left */}
-              <div className="absolute top-6 -left-3 sm:-left-4 z-20 bg-white/95 backdrop-blur-md py-2.5 px-4 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-2.5 animate-float">
-                <div className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center font-bold">
-                  <Laptop size={16} />
-                </div>
-                <div>
-                  <p className="text-[11px] font-black text-brand uppercase tracking-wider">Live Projects</p>
-                  <p className="text-[10px] text-gray-500">Industry-Grade Work</p>
-                </div>
-              </div>
-
-              {/* Floating Badge 2 - Bottom Right */}
-              <div className="absolute bottom-6 -right-3 sm:-right-4 z-20 bg-white/95 backdrop-blur-md py-2.5 px-4 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-2.5 animate-float-delayed">
-                <div className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center font-bold">
-                  <CheckCircle2 size={16} />
-                </div>
-                <div>
-                  <p className="text-[11px] font-black text-gray-900 uppercase tracking-wider">Job Ready</p>
-                  <p className="text-[10px] text-gray-500">Placement Assistance</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
+        <div className="masthead-stage">
+          <div className="masthead-stat">
+            <span>10,000+ Students Trained</span>
+            <small>★★★★★ 4.9/5</small>
+            <strong>10,000+ <small>● 4.9★</small></strong>
+            <small>30% Theory · 70% Practical</small>
+            <div><span>99%</span><span>10K</span><a href="#courses" aria-label="Explore courses">↗</a></div>
+          </div>
+          <div className="masthead-project"><Laptop /><span>Live Projects<small>Industry-Grade Work</small></span></div>
+          <div className="masthead-job"><CheckCircle2 /><span>Job Ready<small>Placement Assistance</small></span></div>
+          <img className="masthead-student" src="/redesign-home/hero-pdf-portrait.png" alt="Upsera Academy student" width="290" height="434" />
+        </div>
+        <span className="masthead-notch-label"><Sparkles size={14} /> CAREER ACCELERATION TRACKS</span>
       </section>
 
 
 
       {/* About Us Section - Modern 2-Column Experience */}
-      <section id="about" className="pt-10 pb-8 md:pt-12 md:pb-10 px-6 sm:px-8 md:px-12 relative z-10 bg-gradient-to-b from-white via-indigo-50/30 to-white border-y border-gray-100">
-        <div className="max-w-7xl mx-auto">
-          
-          {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand/5 border border-brand/10 text-brand text-xs font-bold uppercase tracking-wider mb-3">
-              <Sparkles size={13} className="text-brand-light" />
-              <span>ABOUT UPSERA ACADEMY</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand tracking-tight mb-2.5">
-              Empowering Careers Through{' '}
-              <span className="text-brand-light">Practical Skill Building</span>
-            </h2>
-            <p className="text-gray-500 text-sm sm:text-base max-w-xl mx-auto font-medium leading-relaxed">
-              Bridging the gap between traditional education and high-growth digital industry demands.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Left Column: Who We Are Card & Key Pillars */}
-            <div className="lg:col-span-7 flex flex-col gap-6 text-left">
-              
-              {/* Who We Are Card */}
-              <div className="bg-white rounded-[32px] p-8 sm:p-10 shadow-[0_15px_40px_rgba(38,34,98,0.06)] border border-indigo-100/80">
-                <h3 className="text-2xl sm:text-3xl font-black text-brand mb-4">
-                  Who We Are
-                </h3>
-                <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6 font-normal">
-                  <strong className="text-brand font-bold">Upsera Academy</strong> is a skill development and professional training institute focused on preparing learners for opportunities in the digital and technology industries. We offer practical training in <span className="text-brand font-semibold">Digital Marketing, Full Stack Development, Video Editing, App Development, Personal Branding, UI/UX Design, and Graphic Design</span>.
-                </p>
-                <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
-                  We believe quality education should be accessible, which is why we offer career-focused courses at affordable fees without compromising on learning standards. With experienced trainers, individual guidance, career development sessions, and placement support, we help learners build professional skills, confidence, and readiness for industry opportunities.
-                </p>
-              </div>
-
-              {/* 3 Key Pillars */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition min-h-[125px] flex flex-col justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-black text-sm mb-2 shadow-sm">
-                    70%
-                  </div>
-                  <div>
-                    <h5 className="font-bold text-gray-900 text-sm mb-1">Practical Lab</h5>
-                    <p className="text-xs text-gray-500 leading-snug">Production projects &amp; live tasks.</p>
-                  </div>
-                </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition min-h-[125px] flex flex-col justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-brand-light text-white flex items-center justify-center font-black text-sm mb-2 shadow-sm">
-                    1:1
-                  </div>
-                  <div>
-                    <h5 className="font-bold text-gray-900 text-sm mb-1">Personal Guidance</h5>
-                    <p className="text-xs text-gray-500 leading-snug">Dedicated mentors &amp; doubt clearing.</p>
-                  </div>
-                </div>
-
-                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition min-h-[125px] flex flex-col justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-black text-sm mb-2 shadow-sm">
-                    100%
-                  </div>
-                  <div>
-                    <h5 className="font-bold text-gray-900 text-sm mb-1">Placement Help</h5>
-                    <p className="text-xs text-gray-500 leading-snug">Resume building &amp; mock interviews.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Tall Student Photo */}
-            <div className="lg:col-span-5 flex flex-col justify-center">
-              
-              {/* Photo Card with Natural Height and Floating Badges */}
-              <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-                <div className="absolute -inset-4 bg-gradient-to-r from-brand/20 to-brand-light/20 rounded-[36px] blur-2xl -z-10 pointer-events-none"></div>
-
-                <div className="relative rounded-[32px] overflow-hidden shadow-2xl border-4 border-white h-[460px] sm:h-[500px] bg-slate-900 group">
-                  <img 
-                    src="/about-hero-girl.jpg" 
-                    alt="Upsera Student Learning" 
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand/85 via-brand/20 to-transparent"></div>
-                  
-                  <div className="absolute bottom-6 left-6 right-6 text-white z-10">
-                    <p className="text-xs uppercase font-bold tracking-widest text-indigo-200 mb-1">REAL SKILLS FOR THE REAL WORLD</p>
-                    <h4 className="text-xl sm:text-2xl font-black">Interactive Learning &amp; Mentorship</h4>
-                  </div>
-                </div>
-
-                {/* Floating Badge 1 - Top Left */}
-                <div className="absolute -top-5 -left-4 sm:-left-6 bg-white py-3 px-4 sm:px-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 z-20 animate-float">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-brand flex items-center justify-center font-black text-lg shadow-sm">
-                    ✓
-                  </div>
-                  <div>
-                    <p className="font-black text-gray-900 text-base leading-tight">10,000+</p>
-                    <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Students Trained</p>
-                  </div>
-                </div>
-
-                {/* Floating Badge 2 - Bottom Right */}
-                <div className="absolute -bottom-5 -right-4 sm:-right-6 bg-white py-3 px-4 sm:px-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 z-20 animate-float-delayed">
-                  <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center shadow-sm">
-                    <Briefcase size={20} />
-                  </div>
-                  <div>
-                    <p className="font-black text-gray-900 text-base leading-tight">100% Support</p>
-                    <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Career Guidance</p>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
 
       {/* Explore Our Courses Section - Interactive Animated Deck & Bento Matrix */}
       <section id="courses" className="pt-8 pb-14 md:pt-10 md:pb-18 px-4 sm:px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-slate-50/60 to-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs md:text-sm font-black uppercase tracking-wider text-brand bg-brand/10 border border-brand/20 px-4 py-1.5 rounded-full inline-flex items-center gap-2 mb-3 shadow-xs">
-              <Sparkles size={14} className="text-brand-light animate-pulse" />
-              <span>CAREER ACCELERATION TRACKS</span>
-            </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-brand mb-3 tracking-tight">
               Explore Our <span className="bg-gradient-to-r from-brand via-brand-light to-indigo-600 bg-clip-text text-transparent">Courses</span>
             </h2>
@@ -1259,81 +1041,27 @@ function Home() {
             </p>
           </div>
 
-          {/* Animated Ribbon Ticker */}
-          <div className="w-full overflow-hidden py-2.5 mb-10 bg-brand/5 border-y border-brand/10 rounded-2xl relative">
-            <div className="animate-marquee-left flex items-center gap-8 text-xs font-bold text-brand/80 whitespace-nowrap uppercase tracking-wider">
-              <span>✦ 70% Practical Labs</span>
-              <span>✦ Real Client Meta &amp; Google Ad Budgets</span>
-              <span>✦ Production MERN Cloud Apps</span>
-              <span>✦ Figma Design Systems</span>
-              <span>✦ Android &amp; Flutter Mobile Apps</span>
-              <span>✦ Personal Branding &amp; Strategy</span>
-              <span>✦ 120+ Corporate Hiring Network</span>
-              <span>✦ 70% Practical Labs</span>
-              <span>✦ Real Client Meta &amp; Google Ad Budgets</span>
-              <span>✦ Production MERN Cloud Apps</span>
-              <span>✦ Figma Design Systems</span>
-            </div>
+          <div className="academy-track-grid">
+            {coursesData.map(course => {
+              const Icon = course.icon;
+              return (
+                <button key={course.id} type="button" className="academy-track"
+                  aria-controls="track-details"
+                  onClick={() => {
+                    setActiveCourseId(course.id);
+                    const details = document.getElementById('track-details');
+                    details.open = true;
+                    details.scrollIntoView({ block: 'nearest' });
+                  }}>
+                  <Icon size={22} /><strong>{course.title}</strong>
+                  <span>{course.desc}</span><small>Learn more →</small>
+                </button>
+              );
+            })}
+            <Link className="academy-track track-help" to="/contact"><Sparkles size={22} /><strong>Not Sure Which Track?</strong><span>Book a free counselling call</span></Link>
           </div>
-
-{/* Interactive Split-Stage Career Studio (Zero Cards! Perfect Equal Height, Zero Scrollers) */}
-          <div 
-            className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch"
-            onMouseEnter={() => setIsCourseStudioPaused(true)}
-            onMouseLeave={() => setIsCourseStudioPaused(false)}
-          >
-            {/* Left Rail: 7 Tracks Compact Navigator (Zero Scroller! Matches Right Stage Height Exactly) */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-1.5 sm:gap-2 h-full select-none">
-              {coursesData.map((c) => {
-                const isActive = c.id === activeCourse.id;
-                const IconComponent = c.icon;
-                return (
-                  <div
-                    key={c.id}
-                    onClick={() => setActiveCourseId(c.id)}
-                    onMouseEnter={() => setActiveCourseId(c.id)}
-                    className={`px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl transition-all duration-200 cursor-pointer flex items-center justify-between gap-2.5 w-full flex-1 min-h-0 group relative ${
-                      isActive
-                        ? 'bg-brand text-white shadow-xl shadow-brand/25 ring-2 ring-brand/20'
-                        : 'bg-white hover:bg-slate-50 text-gray-800 border border-gray-150 hover:border-brand/40 shadow-xs'
-                    }`}
-                  >
-                    {/* Left Active Glow Indicator Strip */}
-                    <div className={`w-1 h-6 rounded-full shrink-0 transition-all duration-300 ${
-                      isActive ? 'bg-indigo-300' : 'bg-transparent group-hover:bg-brand/30'
-                    }`} />
-
-                    {/* Course Icon & Big Main Title Only (No small subtitle or track pills) */}
-                    <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                      <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                        isActive 
-                          ? 'bg-white/20 text-white shadow-sm' 
-                          : 'bg-indigo-50/80 text-brand group-hover:bg-brand group-hover:text-white'
-                      }`}>
-                        <IconComponent size={20} strokeWidth={2.2} />
-                      </div>
-
-                      <h4 className={`font-black text-sm sm:text-base md:text-[15.5px] leading-snug truncate tracking-tight ${
-                        isActive ? 'text-white' : 'text-gray-900 group-hover:text-brand'
-                      }`}>
-                        {c.title}
-                      </h4>
-                    </div>
-
-                    {/* Right Arrow Indicator */}
-                    <div className={`w-7 h-7 rounded-full flex items-center justify-center transition-all shrink-0 ${
-                      isActive
-                        ? 'bg-white text-brand shadow-sm'
-                        : 'text-gray-300 group-hover:text-brand group-hover:translate-x-0.5'
-                    }`}>
-                      <ArrowRight size={14} className={isActive ? 'font-bold' : ''} />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right Stage: Cinematic Grand Program Showcase (Locked to Equal Height) */}
+          <details id="track-details" className="academy-track-details" onToggle={event => setIsCourseStudioPaused(event.currentTarget.open)}>
+            <summary>Explore course details</summary>
             <div className="lg:col-span-7 flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-gray-200/80 bg-white relative h-full justify-between">
               {/* Top Half: Cinematic Hero Banner */}
               <div className="relative h-[220px] sm:h-[250px] w-full overflow-hidden bg-slate-900 shrink-0">
@@ -1488,7 +1216,25 @@ function Home() {
                 </div>
               </div>
             </div>
+          </details>
+          {/* Animated Ribbon Ticker */}
+          <div className="academy-ticker w-full overflow-hidden py-2.5 mb-10 bg-brand/5 border-y border-brand/10 rounded-2xl relative">
+            <div className="animate-marquee-left flex items-center gap-8 text-xs font-bold text-brand/80 whitespace-nowrap uppercase tracking-wider">
+              <span>✦ 70% Practical Labs</span>
+              <span>✦ Real Client Meta &amp; Google Ad Budgets</span>
+              <span>✦ Production MERN Cloud Apps</span>
+              <span>✦ Figma Design Systems</span>
+              <span>✦ Android &amp; Flutter Mobile Apps</span>
+              <span>✦ Personal Branding &amp; Strategy</span>
+              <span>✦ 120+ Corporate Hiring Network</span>
+              <span>✦ 70% Practical Labs</span>
+              <span>✦ Real Client Meta &amp; Google Ad Budgets</span>
+              <span>✦ Production MERN Cloud Apps</span>
+              <span>✦ Figma Design Systems</span>
+            </div>
           </div>
+
+
 
           {/* Bottom Syllabus CTA Link */}
           <div className="mt-14 text-center pt-8 border-t border-gray-200/80">
@@ -1503,8 +1249,128 @@ function Home() {
         </div>
       </section>
 
+      <section id="about" className="pt-10 pb-8 md:pt-12 md:pb-10 px-6 sm:px-8 md:px-12 relative z-10 bg-gradient-to-b from-white via-indigo-50/30 to-white border-y border-gray-100">
+        <div className="max-w-7xl mx-auto">
+
+          {/* Section Header */}
+          <div className="text-center max-w-2xl mx-auto mb-8 md:mb-12">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-brand/5 border border-brand/10 text-brand text-xs font-bold uppercase tracking-wider mb-3">
+              <Sparkles size={13} className="text-brand-light" />
+              <span>ABOUT UPSERA ACADEMY</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand tracking-tight mb-2.5">
+              Empowering Careers Through{' '}
+              <span className="text-brand-light">Practical Skill Building</span>
+            </h2>
+            <p className="text-gray-500 text-sm sm:text-base max-w-xl mx-auto font-medium leading-relaxed">
+              Bridging the gap between traditional education and high-growth digital industry demands.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+            {/* Left Column: Who We Are Card & Key Pillars */}
+            <div className="lg:col-span-7 flex flex-col gap-6 text-left">
+
+              {/* Who We Are Card */}
+              <div className="bg-white rounded-[32px] p-8 sm:p-10 shadow-[0_15px_40px_rgba(38,34,98,0.06)] border border-indigo-100/80">
+                <h3 className="text-2xl sm:text-3xl font-black text-brand mb-4">
+                  Who We Are
+                </h3>
+                <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-6 font-normal">
+                  <strong className="text-brand font-bold">Upsera Academy</strong> is a skill development and professional training institute focused on preparing learners for opportunities in the digital and technology industries. We offer practical training in <span className="text-brand font-semibold">Digital Marketing, Full Stack Development, Video Editing, App Development, Personal Branding, UI/UX Design, and Graphic Design</span>.
+                </p>
+                <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                  We believe quality education should be accessible, which is why we offer career-focused courses at affordable fees without compromising on learning standards. With experienced trainers, individual guidance, career development sessions, and placement support, we help learners build professional skills, confidence, and readiness for industry opportunities.
+                </p>
+              </div>
+
+              {/* 3 Key Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition min-h-[125px] flex flex-col justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-black text-sm mb-2 shadow-sm">
+                    70%
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-gray-900 text-sm mb-1">Practical Lab</h5>
+                    <p className="text-xs text-gray-500 leading-snug">Production projects &amp; live tasks.</p>
+                  </div>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition min-h-[125px] flex flex-col justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-brand-light text-white flex items-center justify-center font-black text-sm mb-2 shadow-sm">
+                    1:1
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-gray-900 text-sm mb-1">Personal Guidance</h5>
+                    <p className="text-xs text-gray-500 leading-snug">Dedicated mentors &amp; doubt clearing.</p>
+                  </div>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-lg transition min-h-[125px] flex flex-col justify-between">
+                  <div className="w-10 h-10 rounded-xl bg-brand text-white flex items-center justify-center font-black text-sm mb-2 shadow-sm">
+                    100%
+                  </div>
+                  <div>
+                    <h5 className="font-bold text-gray-900 text-sm mb-1">Placement Help</h5>
+                    <p className="text-xs text-gray-500 leading-snug">Resume building &amp; mock interviews.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Tall Student Photo */}
+            <div className="lg:col-span-5 flex flex-col justify-center">
+
+              {/* Photo Card with Natural Height and Floating Badges */}
+              <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+                <div className="absolute -inset-4 bg-gradient-to-r from-brand/20 to-brand-light/20 rounded-[36px] blur-2xl -z-10 pointer-events-none"></div>
+
+                <div className="relative rounded-[32px] overflow-hidden shadow-2xl border-4 border-white h-[460px] sm:h-[500px] bg-slate-900 group">
+                  <img
+                    src="/about-hero-girl.jpg"
+                    alt="Upsera Student Learning"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand/85 via-brand/20 to-transparent"></div>
+
+                  <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                    <p className="text-xs uppercase font-bold tracking-widest text-indigo-200 mb-1">REAL SKILLS FOR THE REAL WORLD</p>
+                    <h4 className="text-xl sm:text-2xl font-black">Interactive Learning &amp; Mentorship</h4>
+                  </div>
+                </div>
+
+                {/* Floating Badge 1 - Top Left */}
+                <div className="absolute -top-5 -left-4 sm:-left-6 bg-white py-3 px-4 sm:px-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 z-20 animate-float">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-brand flex items-center justify-center font-black text-lg shadow-sm">
+                    ✓
+                  </div>
+                  <div>
+                    <p className="font-black text-gray-900 text-base leading-tight">10,000+</p>
+                    <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Students Trained</p>
+                  </div>
+                </div>
+
+                {/* Floating Badge 2 - Bottom Right */}
+                <div className="absolute -bottom-5 -right-4 sm:-right-6 bg-white py-3 px-4 sm:px-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3 z-20 animate-float-delayed">
+                  <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center shadow-sm">
+                    <Briefcase size={20} />
+                  </div>
+                  <div>
+                    <p className="font-black text-gray-900 text-base leading-tight">100% Support</p>
+                    <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Career Guidance</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       {/* Success Stories Section - Full Width Edge-to-Edge & Compact Height (Upsera Navy & Indigo Theme) */}
-      <section className="w-full py-10 md:py-14 px-4 sm:px-6 md:px-12 relative z-10 bg-gradient-to-b from-[#110e38] via-[#1a154d] to-[#0d0a2b] text-white border-y border-white/10 overflow-hidden">
+      <section className="achiever-gallery w-full py-10 md:py-14 px-4 sm:px-6 md:px-12 relative z-10 bg-gradient-to-b from-[#110e38] via-[#1a154d] to-[#0d0a2b] text-white border-y border-white/10 overflow-hidden">
         {/* Ambient Glows */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-brand/30 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -1512,7 +1378,7 @@ function Home() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6">
             <span className="text-[10.5px] font-black uppercase tracking-widest text-indigo-200 bg-white/10 px-3.5 py-1 rounded-full inline-block mb-2 border border-white/15 shadow-xs">
-              ★ VERIFIED PLACEMENT SUCCESS &amp; REELS
+              ★ VERIFIED PLACEMENT SUCCESS
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-1.5 text-white tracking-tight leading-tight">
               Meet Our Recently Placed <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-indigo-200 to-indigo-300">Achievers</span>
@@ -1533,21 +1399,21 @@ function Home() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
             <div className="flex items-center gap-2 text-xs text-indigo-200 font-bold">
               <Sparkles size={14} className="text-indigo-300 animate-pulse" />
-              <span>Explore all {successStoriesData.length} achiever video reels (Infinite Loop)</span>
+              <span>Explore all {successStoriesData.length} placement stories</span>
             </div>
             
             {/* Prev / Next Slider Buttons */}
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrevVideo}
-                aria-label="Previous video story"
+                aria-label="Previous placement story"
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-indigo-500 hover:text-white hover:border-indigo-400 text-white border border-white/20 flex items-center justify-center shadow-md transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-md"
               >
                 <ChevronLeft size={18} />
               </button>
               <button
                 onClick={handleNextVideo}
-                aria-label="Next video story"
+                aria-label="Next placement story"
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-indigo-500 hover:text-white hover:border-indigo-400 text-white border border-white/20 flex items-center justify-center shadow-md transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-md"
               >
                 <ChevronRight size={18} />
@@ -1581,6 +1447,15 @@ function Home() {
               {extendedSuccessStories.map((item, idx) => (
                 <div 
                   key={idx} 
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Read ${item.name}’s placement story`}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setActiveVideo(item);
+                    }
+                  }}
                   onClick={() => setActiveVideo(item)}
                   className="w-[80vw] sm:w-[calc((100%-24px)/2)] md:w-[calc((100%-48px)/3)] lg:w-[calc((100%-72px)/4)] shrink-0 h-[360px] sm:h-[390px] rounded-2xl overflow-hidden relative shadow-xl border border-white/15 hover:border-indigo-400/80 group cursor-pointer transition-all duration-300 transform hover:-translate-y-1.5 hover:shadow-[0_16px_36px_rgba(54,48,138,0.4)] flex flex-col justify-between"
                 >
@@ -1599,8 +1474,8 @@ function Home() {
                     <span className="bg-black/60 backdrop-blur-md text-white text-[10px] sm:text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border border-white/20 shadow">
                       {item.tag}
                     </span>
-                    <div className="w-7 h-7 rounded-full bg-red-600 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                      <Play size={11} className="fill-white text-white ml-0.5" />
+                    <div className="w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <ArrowRight size={13} aria-hidden="true" />
                     </div>
                   </div>
 
@@ -1622,11 +1497,11 @@ function Home() {
                     {/* Bottom Action Bar: Watch Story text + Sleek White & Navy Play Button */}
                     <div className="flex items-center justify-between pt-2 border-t border-white/15">
                       <div className="flex items-center gap-1 text-[11px] sm:text-xs text-indigo-300 font-bold group-hover:text-white transition-colors">
-                        <span>Watch placement story</span>
+                        <span>Read placement story</span>
                         <ArrowRight size={12} className="transform group-hover:translate-x-1 transition-transform" />
                       </div>
                       <div className="w-8 h-8 rounded-full bg-white text-brand flex items-center justify-center shadow-[0_2px_12px_rgba(255,255,255,0.35)] group-hover:scale-110 group-hover:bg-indigo-50 transition-all duration-300 shrink-0">
-                        <Play size={13} className="fill-brand ml-0.5" />
+                        <ArrowRight size={14} aria-hidden="true" />
                       </div>
                     </div>
                   </div>
@@ -1637,42 +1512,27 @@ function Home() {
 
           <div className="mt-5 text-center text-[11px] sm:text-xs text-slate-400 flex items-center justify-center gap-1.5">
             <Sparkles size={14} className="text-indigo-400" />
-            <span>Click any video card or play icon to watch their verified placement interview &amp; career journey.</span>
+            <span>Select a student to read their placement story.</span>
           </div>
         </div>
       </section>
 
       {/* Video Modal */}
       {activeVideo && (
-        <div className="fixed inset-0 bg-black/80 z-[300] flex items-center justify-center p-4" onClick={() => setActiveVideo(null)}>
-          <div className="bg-slate-900 rounded-3xl overflow-hidden max-w-lg w-full shadow-2xl border border-slate-700 relative" onClick={(e) => e.stopPropagation()}>
-            <div className="p-4 border-b border-slate-800 flex justify-between items-center">
-              <div>
-                <h4 className="font-bold text-white text-base">{activeVideo.name}</h4>
-                <p className="text-xs text-indigo-300">{activeVideo.role}</p>
-              </div>
-              <button 
-                onClick={() => setActiveVideo(null)}
-                className="text-gray-400 hover:text-white bg-slate-800 p-2 rounded-full transition"
-              >
-                <X size={20} />
-              </button>
-            </div>
-            <div className="aspect-[9/16] max-h-[70vh] w-full bg-black">
-              <iframe 
-                className="w-full h-full"
-                src={activeVideo.videoUrl} 
-                title={activeVideo.name}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen
-              />
-            </div>
+        <dialog ref={storyDialog} className="placement-story-dialog" aria-labelledby="placement-story-name"
+          onClose={() => setActiveVideo(null)}>
+          <button type="button" aria-label="Close placement story" onClick={() => storyDialog.current.close()}><X size={20} /></button>
+          <img src={activeVideo.image} alt={activeVideo.name} />
+          <div><h3 id="placement-story-name">{activeVideo.name}</h3>
+            <p>{activeVideo.role} · {activeVideo.company}</p>
+            <blockquote>“{activeVideo.quote}”</blockquote>
           </div>
-        </div>
+        </dialog>
       )}
 
       {/* Milestones Counter Banner */}
-      <section className="py-12 md:py-16 px-6 md:px-12 relative z-10">
+
+      <section className="milestone-band py-12 md:py-16 px-6 md:px-12 relative z-10">
         <div className="max-w-6xl mx-auto bg-gradient-to-r from-brand via-[#36308a] to-brand text-white rounded-[32px] md:rounded-[48px] p-8 md:p-12 shadow-2xl">
           <div className="text-center mb-8">
             <span className="text-xs uppercase font-extrabold tracking-widest text-indigo-200 bg-white/10 px-4 py-1.5 rounded-full inline-block border border-white/15">
@@ -1706,7 +1566,7 @@ function Home() {
       </section>
 
       {/* Why Choose Upsera Academy? - Circular Hub & Orbital Ecosystem */}
-      <section className="py-16 md:py-24 px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-indigo-50/20 to-white overflow-hidden">
+      <section className="advantage-block py-16 md:py-24 px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-indigo-50/20 to-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -1721,157 +1581,14 @@ function Home() {
             </p>
           </div>
 
-          {/* Circular Orbital Architecture */}
-          <div className="relative mb-16">
-            {/* Background Orbital Rings (Desktop) */}
-            <div className="hidden lg:block absolute inset-0 m-auto w-[620px] h-[620px] rounded-full border-2 border-dashed border-brand/15 pointer-events-none"></div>
-            <div className="hidden lg:block absolute inset-0 m-auto w-[420px] h-[420px] rounded-full border border-brand/10 pointer-events-none"></div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-              
-              {/* Left 3 Cards (Surrounding Left) */}
-              <div className="lg:col-span-4 flex flex-col gap-6">
-                {/* 01. Hands-On Practical Training */}
-                <div className="bg-white p-6 rounded-2xl border border-brand/15 shadow-xs hover:border-brand/40 hover:shadow-lg transition-all duration-300 group cursor-pointer lg:text-right flex flex-col lg:items-end">
-                  <div className="flex items-center gap-3 mb-3 lg:flex-row-reverse">
-                    <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-brand/20 group-hover:scale-110 transition-transform">
-                      <Laptop size={22} />
-                    </div>
-                    <span className="text-xs font-black text-brand bg-brand/10 px-2.5 py-1 rounded-md">
-                      01
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5">
-                    Hands-On Practical Training
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Learn by doing with 70% practical exercises, live code drills, and real-world tasks that build confidence.
-                  </p>
-                </div>
-
-                {/* 02. Placement Support */}
-                <div className="bg-white p-6 rounded-2xl border border-brand/15 shadow-xs hover:border-brand/40 hover:shadow-lg transition-all duration-300 group cursor-pointer lg:text-right flex flex-col lg:items-end">
-                  <div className="flex items-center gap-3 mb-3 lg:flex-row-reverse">
-                    <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-brand/20 group-hover:scale-110 transition-transform">
-                      <Briefcase size={22} />
-                    </div>
-                    <span className="text-xs font-black text-brand bg-brand/10 px-2.5 py-1 rounded-md">
-                      02
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5">
-                    Placement Support
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Direct recruitment with 120+ hiring partners, mock HR interviews, and professional profile optimization.
-                  </p>
-                </div>
-
-                {/* 03. Expert Trainer Guidance */}
-                <div className="bg-white p-6 rounded-2xl border border-brand/15 shadow-xs hover:border-brand/40 hover:shadow-lg transition-all duration-300 group cursor-pointer lg:text-right flex flex-col lg:items-end">
-                  <div className="flex items-center gap-3 mb-3 lg:flex-row-reverse">
-                    <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-brand/20 group-hover:scale-110 transition-transform">
-                      <Users size={22} />
-                    </div>
-                    <span className="text-xs font-black text-brand bg-brand/10 px-2.5 py-1 rounded-md">
-                      03
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5">
-                    Expert Trainer Guidance
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Learn from active industry practitioners with daily 1-on-1 doubt clearance and line-by-line feedback.
-                  </p>
-                </div>
-              </div>
-
-              {/* Center Circle Hub */}
-              <div className="lg:col-span-4 flex items-center justify-center my-4 lg:my-0">
-                <div className="relative flex items-center justify-center">
-                  {/* Outer Pulsing Glow Ring */}
-                  <div className="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-brand/10 animate-ping opacity-20 pointer-events-none"></div>
-                  <div className="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-brand/10 blur-xl pointer-events-none"></div>
-                  <div className="absolute -inset-4 rounded-full border-2 border-dashed border-brand/30 animate-[spin_40s_linear_infinite] pointer-events-none"></div>
-
-                  {/* Main Central Circle */}
-                  <div className="w-48 h-48 sm:w-56 sm:h-56 md:w-60 md:h-60 rounded-full bg-gradient-to-tr from-brand via-[#36308a] to-brand text-white flex flex-col items-center justify-center text-center p-6 shadow-2xl border-4 border-white relative z-10 transition-transform hover:scale-105 duration-300">
-                    <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center mb-2.5 backdrop-blur-sm border border-white/20">
-                      <GraduationCap size={24} className="text-white" />
-                    </div>
-                    <div className="text-lg sm:text-xl font-black tracking-tight leading-tight">
-                      UPSERA
-                    </div>
-                    <div className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-indigo-200 mt-0.5">
-                      Advantage Hub
-                    </div>
-                    <div className="mt-3 inline-block bg-white/20 text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full border border-white/25">
-                      6 Core Pillars
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right 3 Cards (Surrounding Right) */}
-              <div className="lg:col-span-4 flex flex-col gap-6">
-                {/* 04. AI-Powered Learning */}
-                <div className="bg-white p-6 rounded-2xl border border-brand/15 shadow-xs hover:border-brand/40 hover:shadow-lg transition-all duration-300 group cursor-pointer flex flex-col">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-brand/20 group-hover:scale-110 transition-transform">
-                      <Sparkles size={22} />
-                    </div>
-                    <span className="text-xs font-black text-brand bg-brand/10 px-2.5 py-1 rounded-md">
-                      04
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5">
-                    AI-Powered Learning
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Explore modern AI tools and smart workflows across development, marketing, and creative production to accelerate your output.
-                  </p>
-                </div>
-
-                {/* 05. Industry-Relevant Skills */}
-                <div className="bg-white p-6 rounded-2xl border border-brand/15 shadow-xs hover:border-brand/40 hover:shadow-lg transition-all duration-300 group cursor-pointer flex flex-col">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-brand/20 group-hover:scale-110 transition-transform">
-                      <TrendingUp size={22} />
-                    </div>
-                    <span className="text-xs font-black text-brand bg-brand/10 px-2.5 py-1 rounded-md">
-                      05
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5">
-                    Industry-Relevant Skills
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Develop in-demand practical capabilities across MERN, UI/UX design, modern SEO, and digital marketing.
-                  </p>
-                </div>
-
-                {/* 06. Project-Based Learning */}
-                <div className="bg-white p-6 rounded-2xl border border-brand/15 shadow-xs hover:border-brand/40 hover:shadow-lg transition-all duration-300 group cursor-pointer flex flex-col">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-brand/20 group-hover:scale-110 transition-transform">
-                      <Layers size={22} />
-                    </div>
-                    <span className="text-xs font-black text-brand bg-brand/10 px-2.5 py-1 rounded-md">
-                      06
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-1.5">
-                    Project-Based Learning
-                  </h3>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    Build your portfolio with practical assignments, verified GitHub repos, and client-grade live projects.
-                  </p>
-                </div>
-              </div>
-
+          <div className="advantage-grid" aria-label="UPSERA Advantage Hub · 6 Core Pillars">
+              <article><div><Laptop size={20} /><small>01</small></div><h3>Hands-On Practical Training</h3><p>Learn by doing with 70% practical exercises, live code drills, and real-world tasks that build confidence.</p></article>
+              <article><div><Briefcase size={20} /><small>02</small></div><h3>Placement Support</h3><p>Direct recruitment with 120+ hiring partners, mock HR interviews, and professional profile optimization.</p></article>
+              <article><div><Users size={20} /><small>03</small></div><h3>Expert Trainer Guidance</h3><p>Learn from active industry practitioners with daily 1-on-1 doubt clearance and line-by-line feedback.</p></article>
+              <article><div><Sparkles size={20} /><small>04</small></div><h3>AI-Powered Learning</h3><p>Explore modern AI tools and smart workflows across development, marketing, and creative production to accelerate your output.</p></article>
+              <article><div><TrendingUp size={20} /><small>05</small></div><h3>Industry-Relevant Skills</h3><p>Develop in-demand practical capabilities across MERN, UI/UX design, modern SEO, and digital marketing.</p></article>
+              <article><div><Layers size={20} /><small>06</small></div><h3>Project-Based Learning</h3><p>Build your portfolio with practical assignments, verified GitHub repos, and client-grade live projects.</p></article>
             </div>
-          </div>
-
           {/* Action Button */}
           <div className="text-center">
             <a 
@@ -1887,7 +1604,7 @@ function Home() {
 
       {/* Placement Support & Career Guidance - Animated Horizontal Pathway (Zero Boxes, Open Clean Stage) */}
       <section 
-        className="py-16 md:py-24 px-6 md:px-12 relative z-10 bg-white overflow-hidden"
+        className="placement-block py-16 md:py-24 px-6 md:px-12 relative z-10 bg-white overflow-hidden"
         onMouseEnter={() => setIsPlacementPaused(true)}
         onMouseLeave={() => setIsPlacementPaused(false)}
       >
@@ -1905,69 +1622,18 @@ function Home() {
             </p>
           </div>
 
-          {/* Animated Horizontal Stepper Line (Clean Nodes, Zero Boxes) */}
-          <div className="relative mb-14 px-2 sm:px-6">
-            {/* Background Line Track - Exactly vertically centered with the circle icons */}
-            <div className="absolute top-2 left-8 right-8 h-12 sm:h-14 flex items-center z-0 hidden sm:flex pointer-events-none">
-              <div className="w-full h-1 bg-gray-200/80 rounded-full relative">
-                {/* Animated Filled Progress Line */}
-                <div 
-                  className="absolute top-0 left-0 h-full bg-gradient-to-r from-brand via-[#36308a] to-brand rounded-full transition-all duration-700"
-                  style={{ width: `${(activePlacementStage / (placementStages.length - 1)) * 100}%` }}
-                ></div>
-              </div>
+          <div className="placement-grid">
+              {placementStages.map((stage, idx) => (
+                <button key={stage.num} type="button" aria-pressed={activePlacementStage === idx}
+                  onClick={() => setActivePlacementStage(idx)}>
+                  <small>Stage {stage.num}</small>
+                  <strong>{stage.shortTitle}</strong>
+                  <span>{stage.desc}</span>
+                  <em>{stage.metric.value}</em>
+                </button>
+              ))}
             </div>
-
-            {/* 6 Step Nodes */}
-            <div className="flex items-start justify-between relative z-10 overflow-x-auto no-scrollbar gap-4 sm:gap-0 py-2">
-              {placementStages.map((stage, idx) => {
-                const isActive = activePlacementStage === idx;
-                const isPast = activePlacementStage > idx;
-                const Icon = stage.icon;
-                return (
-                  <button
-                    key={stage.num}
-                    onClick={() => setActivePlacementStage(idx)}
-                    onMouseEnter={() => {
-                      setActivePlacementStage(idx);
-                      setIsPlacementPaused(true);
-                    }}
-                    className="flex flex-col items-center group cursor-pointer flex-shrink-0 focus:outline-hidden text-center"
-                  >
-                    {/* Circle Node */}
-                    <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all duration-300 relative ${
-                      isActive
-                        ? 'bg-brand text-white scale-110 shadow-xl shadow-brand/30 ring-4 ring-brand/15'
-                        : isPast
-                        ? 'bg-indigo-50 text-brand border-2 border-brand/40'
-                        : 'bg-white text-gray-400 border-2 border-gray-200 hover:border-brand/40 hover:text-brand'
-                    }`}>
-                      <Icon size={20} strokeWidth={2.2} />
-                      {isActive && (
-                        <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-brand-light border-2 border-white ring-2 ring-brand-light/30 animate-pulse"></span>
-                      )}
-                    </div>
-
-                    {/* Node Text */}
-                    <div className="mt-2.5">
-                      <span className={`text-[11px] font-black tracking-wider block ${
-                        isActive ? 'text-brand' : 'text-gray-400'
-                      }`}>
-                        Stage {stage.num}
-                      </span>
-                      <span className={`text-xs sm:text-sm font-extrabold whitespace-nowrap transition-colors block ${
-                        isActive ? 'text-gray-950 font-black' : 'text-gray-500 group-hover:text-brand'
-                      }`}>
-                        {stage.shortTitle}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Active Stage Dynamic Showcase (No Boxes, Pure Clean Typography & Hero Graphic) */}
+            {/* Active Stage Dynamic Showcase (No Boxes, Pure Clean Typography & Hero Graphic) */}
           {(() => {
             const currStage = placementStages[activePlacementStage];
             const CurrIcon = currStage.icon;
@@ -2064,7 +1730,7 @@ function Home() {
       </section>
 
       {/* Hiring Partners & Companies our Students work In - Dual Row Infinite Animated Marquee */}
-      <section className="py-16 md:py-24 px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-slate-50/60 to-white overflow-hidden">
+      <section className="partner-block py-16 md:py-24 px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-slate-50/60 to-white overflow-hidden">
         {/* Ambient Center Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-brand/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -2080,50 +1746,14 @@ function Home() {
           </p>
         </div>
 
-        {/* Dual Marquee Container with Left and Right Gradient Fade Masks */}
-        <div className="relative w-full overflow-hidden space-y-4 sm:space-y-5 py-2">
-          {/* Side Fading Gradient Masks */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-44 bg-gradient-to-r from-white via-white/80 to-transparent z-20"></div>
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-44 bg-gradient-to-l from-white via-white/80 to-transparent z-20"></div>
-
-          {/* Row 1: Marquee moving Right to Left */}
-          <div className="animate-marquee-left flex items-center gap-4 sm:gap-6">
-            {[...hiringPartnersRow1, ...hiringPartnersRow1].map((partner, idx) => (
-              <div 
-                key={idx}
-                className="flex-shrink-0 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4 group cursor-pointer"
-              >
-                {partner.logo}
-                <div className="hidden sm:flex flex-col text-left border-l border-slate-200 pl-3">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{partner.sector}</span>
-                  <span className="text-[11px] font-extrabold text-brand flex items-center gap-1">
-                    <CheckCircle2 size={11} /> {partner.badge}
-                  </span>
-                </div>
-              </div>
+        <div className="partner-grid">
+            {[...hiringPartnersRow1, ...hiringPartnersRow2].map(partner => (
+              <article key={partner.name}>
+                <i aria-hidden="true">{partner.name[0]}</i><div><strong>{partner.name}</strong><small>{partner.sector}</small></div><em>{partner.badge}</em>
+              </article>
             ))}
           </div>
-
-          {/* Row 2: Marquee moving Left to Right (Reverse direction) */}
-          <div className="animate-marquee-right flex items-center gap-4 sm:gap-6">
-            {[...hiringPartnersRow2, ...hiringPartnersRow2].map((partner, idx) => (
-              <div 
-                key={idx}
-                className="flex-shrink-0 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-xl hover:border-brand/40 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4 group cursor-pointer"
-              >
-                {partner.logo}
-                <div className="hidden sm:flex flex-col text-left border-l border-slate-200 pl-3">
-                  <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">{partner.sector}</span>
-                  <span className="text-[11px] font-extrabold text-brand flex items-center gap-1">
-                    <CheckCircle2 size={11} /> {partner.badge}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Trust Indicators */}
+          {/* Bottom Trust Indicators */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-sm font-bold text-gray-600">
           <span className="flex items-center gap-2">
             <CheckCircle2 size={16} className="text-brand-light" />
@@ -2141,7 +1771,7 @@ function Home() {
       </section>
 
       {/* Certification Section */}
-      <section className="py-16 md:py-24 px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-indigo-50/30 to-white">
+      <section className="certificate-band py-16 md:py-24 px-6 md:px-12 relative z-10 bg-gradient-to-b from-white via-indigo-50/30 to-white">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             {/* Left Content */}
@@ -2213,7 +1843,7 @@ function Home() {
       </section>
 
       {/* Student Testimonials - World-Class Dual Row Flowing Wall of Love */}
-      <section className="py-20 md:py-28 relative z-10 overflow-hidden bg-gradient-to-b from-white via-slate-50/50 to-white">
+      <section className="review-block py-20 md:py-28 relative z-10 overflow-hidden bg-gradient-to-b from-white via-slate-50/50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 text-center mb-12 md:mb-14">
           {/* Aggregate Rating Pill */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand/5 border border-brand/15 text-brand text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
@@ -2264,7 +1894,7 @@ function Home() {
 
           {/* Row 1: Flowing Left (Right to Left) */}
           <div className="testimonials-marquee-left flex items-stretch gap-5 sm:gap-6">
-            {[...testimonialsDataRow1, ...testimonialsDataRow1].map((review, idx) => (
+            {testimonialsDataRow1.map((review, idx) => (
               <div
                 key={`row1-${idx}`}
                 className="w-[340px] sm:w-[410px] shrink-0 p-6 rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_20px_rgba(38,34,98,0.05)] hover:shadow-[0_12px_32px_rgba(38,34,98,0.12)] hover:border-brand/40 transition-all duration-300 flex flex-col justify-between text-left group relative overflow-hidden"
@@ -2347,7 +1977,7 @@ function Home() {
 
           {/* Row 2: Flowing Right (Left to Right) */}
           <div className="testimonials-marquee-right flex items-stretch gap-5 sm:gap-6">
-            {[...testimonialsDataRow2, ...testimonialsDataRow2].map((review, idx) => (
+            {testimonialsDataRow2.map((review, idx) => (
               <div
                 key={`row2-${idx}`}
                 className="w-[340px] sm:w-[410px] shrink-0 p-6 rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_20px_rgba(38,34,98,0.05)] hover:shadow-[0_12px_32px_rgba(38,34,98,0.12)] hover:border-brand/40 transition-all duration-300 flex flex-col justify-between text-left group relative overflow-hidden"
@@ -2447,7 +2077,7 @@ function Home() {
       </section>
 
       {/* Our Team Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 md:px-12 relative z-10 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 border-t border-slate-100 overflow-hidden">
+      <section className="mentor-block py-16 md:py-24 px-4 sm:px-6 md:px-12 relative z-10 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 border-t border-slate-100 overflow-hidden">
         {/* Ambient Subtle Glow Orbs */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 pointer-events-none overflow-hidden">
           <div className="absolute -top-24 left-1/4 w-80 h-80 bg-brand/5 rounded-full blur-3xl" />
@@ -2583,15 +2213,9 @@ function Home() {
       </section>
 
 {/* Your Career Growth Starts Here! & Join To Grow */}
-      <section id="enroll" className="py-16 md:py-24 px-4 sm:px-6 relative z-10 overflow-hidden">
-        {/* Subtle Ambient Background Lighting */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-7xl h-full pointer-events-none overflow-hidden">
-          <div className="absolute top-10 left-10 w-80 h-80 bg-brand/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl" />
-        </div>
-
-        {/* Section Header */}
-        <div className="max-w-6xl mx-auto mb-10 md:mb-14 text-center relative z-10">
+      <section id="enroll" className="home-counselling-section">
+        <div className="home-counselling"><div className="home-counselling-layout">
+          <div className="home-counselling-copy"><div className="max-w-6xl mx-auto mb-10 md:mb-14 text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand/5 border border-brand/10 text-brand text-xs md:text-sm font-black tracking-wider uppercase mb-3 shadow-sm">
             <Sparkles size={14} className="text-brand-light animate-pulse" />
             <span>Fast-Track Admissions · 2026 Cohort</span>
@@ -2603,70 +2227,9 @@ function Home() {
             Master in-demand skills, build recruiter-ready commercial portfolios, and unlock interviews across our 120+ corporate hiring network.
           </p>
         </div>
-
-        {/* Bento Studio Enrollment Frame */}
-        <div className="max-w-6xl mx-auto bg-gradient-to-b from-[#1b1747] to-[#0f0d2c] rounded-[32px] md:rounded-[42px] p-2.5 sm:p-3.5 md:p-4 shadow-[0_25px_65px_-12px_rgba(38,34,98,0.32)] border border-slate-700/60 relative z-10">
-          <div className="flex flex-col lg:flex-row gap-3 sm:gap-4 items-stretch">
-            
-            {/* Left Panel: Visual & Social Proof Showcase */}
-            <div className="w-full lg:w-[46%] relative bg-gradient-to-br from-[#262262] via-[#1a1744] to-[#120f38] rounded-[26px] md:rounded-[34px] flex items-end justify-center min-h-[360px] sm:min-h-[440px] lg:min-h-[580px] overflow-hidden group border border-white/5">
-              {/* Rotating Ambient Concentric Radar Circles */}
-              <div className="absolute top-1/2 left-1/2 w-60 h-60 sm:w-72 sm:h-72 border border-indigo-400/20 rounded-full animate-spin-slow pointer-events-none" />
-              <div className="absolute top-1/2 left-1/2 w-[380px] h-[380px] sm:w-[480px] sm:h-[480px] border border-dashed border-indigo-300/15 rounded-full animate-reverse-spin pointer-events-none" />
-              <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none" />
-
-              {/* Floating Glassmorphic Badge: Top-Left */}
-              <div className="absolute top-5 left-5 z-20 bg-white/90 backdrop-blur-md border border-white/80 rounded-2xl p-2.5 sm:p-3 shadow-[0_12px_24px_rgba(0,0,0,0.18)] flex items-center gap-2.5 animate-float-subtle">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-50 text-brand flex items-center justify-center font-black">
-                  <BadgeCheck size={18} className="text-brand" />
-                </div>
-                <div>
-                  <p className="text-[11px] sm:text-xs font-black text-gray-900 leading-tight">100% Placement</p>
-                  <p className="text-[9.5px] sm:text-[10px] font-semibold text-gray-500">Dedicated Support</p>
-                </div>
-              </div>
-
-              {/* Floating Badge: Top-Right (Live Counseling Active) */}
-              <div className="absolute top-5 right-5 z-20 bg-slate-900/85 backdrop-blur-md border border-white/10 rounded-full px-3 py-1.5 shadow-lg flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-                </span>
-                <span className="text-[10.5px] font-bold text-white tracking-wide">Live Counseling Active</span>
-              </div>
-
-              {/* Student Portrait Cutout */}
-              <img 
-                src="/boy.png" 
-                alt="Upsera Career Student" 
-                className="absolute bottom-0 h-[86%] sm:h-[90%] lg:h-[92%] max-h-[500px] object-contain object-bottom z-10 filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)] group-hover:scale-105 transition-transform duration-700 ease-out"
-                loading="lazy"
-              />
-
-              {/* Floating Badge: Bottom-Left (Hiring Network) */}
-              <div className="absolute bottom-6 left-5 z-20 bg-white/90 backdrop-blur-md border border-white/80 rounded-2xl p-2.5 sm:p-3 shadow-[0_12px_24px_rgba(0,0,0,0.18)] hidden sm:flex items-center gap-2.5 animate-float-delayed">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-50 text-brand flex items-center justify-center font-black">
-                  <Building2 size={18} className="text-brand" />
-                </div>
-                <div>
-                  <p className="text-[11px] sm:text-xs font-black text-gray-900 leading-tight">120+ Hiring Partners</p>
-                  <p className="text-[9.5px] sm:text-[10px] font-semibold text-gray-500">Corporate Alliances</p>
-                </div>
-              </div>
-
-              {/* Floating Badge: Bottom-Right (Rating) */}
-              <div className="absolute bottom-6 right-5 z-20 bg-white/90 backdrop-blur-md border border-white/80 rounded-2xl p-2.5 px-3.5 shadow-[0_12px_24px_rgba(0,0,0,0.18)] hidden sm:flex items-center gap-2 animate-float-subtle">
-                <div className="flex text-amber-400 text-xs">
-                  {'★'.repeat(5)}
-                </div>
-                <span className="text-[11px] font-black text-gray-900">4.9 / 5.0</span>
-              </div>
-
-              {/* Bottom Subtle Gradient Fade */}
-              <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent pointer-events-none z-10" />
-            </div>
-
-            {/* Right Panel: High-End Interactive Form */}
+            <ul><li>100% Placement</li><li>Dedicated Support</li><li>Live Counseling Active</li><li>120+ Hiring Partners</li><li>Corporate Alliances</li><li>4.9 / 5.0</li></ul>
+          </div>
+          {/* Right Panel: High-End Interactive Form */}
             <div className="w-full lg:w-[54%] bg-white rounded-[26px] md:rounded-[34px] p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-20 shadow-xl border border-slate-100">
               {/* Form Title & Status */}
               <div className="mb-6">

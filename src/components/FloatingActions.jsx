@@ -21,7 +21,7 @@ const getCourseFromPath = (pathname) => {
 const FloatingActions = () => {
   const location = useLocation();
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [isPopupOpen, setIsPopupOpen] = useState(true);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(() => getCourseFromPath(location.pathname));
   const [formStatus, setFormStatus] = useState('idle');
 
@@ -78,7 +78,7 @@ const FloatingActions = () => {
   };
 
   return (
-    <>
+    <aside className="public-contact-actions" aria-label="Academy contact actions">
       {/* Left Side Innovative Quick Enroll Floating Popup (All Public Pages) */}
       <div className="fixed bottom-5 left-4 sm:bottom-7 sm:left-7 z-[998]">
         {isPopupOpen ? (
@@ -238,6 +238,7 @@ const FloatingActions = () => {
         {/* Scroll To Top Button */}
         <button
           onClick={scrollToTop}
+          hidden={!showScrollTop}
           className={`bg-white hover:bg-gray-100 text-brand w-12 h-12 rounded-full flex items-center justify-center shadow-[0_10px_20px_rgba(0,0,0,0.1)] transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 border border-gray-100 cursor-pointer ${showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}
           title="Scroll to Top"
         >
@@ -257,7 +258,7 @@ const FloatingActions = () => {
           </svg>
         </a>
       </div>
-    </>
+    </aside>
   );
 };
 

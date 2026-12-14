@@ -1,3 +1,5 @@
+import MobileNavigation from '../components/MobileNavigation';
+import { AboutCounselling, AboutLearning } from '../components/PublicDesignSections';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Globe, BadgeCheck, Sparkles } from 'lucide-react';
@@ -60,11 +62,10 @@ const About = () => {
       <div className="brand-glow glow-4"></div>
       
       {/* Mobile Sidebar Menu */}
-      <div className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setIsMobileMenuOpen(false)}>
-        <div className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`} onClick={(e) => e.stopPropagation()}>
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button onClick={() => setIsMobileMenuOpen(false)} className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition">
+            <button aria-label="Close menu" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition">
               <X size={24} />
             </button>
           </div>
@@ -78,14 +79,13 @@ const About = () => {
               Enroll Now
             </button>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Custom Header using Home.css styling */}
       <header className="custom-header">
         <div className="logo-container">
           <Link to="/">
-            <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+            <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
           </Link>
         </div>
         <nav className="nav-pill hidden md:flex">
@@ -95,97 +95,34 @@ const About = () => {
           <Link to="/contact">Contact</Link>
         </nav>
         <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
           <button className="btn-enroll hidden md:block">
             Enroll Now
           </button>
-          <button onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition">
+          <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition">
             <Menu size={28} />
           </button>
         </div>
       </header>
 
       {/* Premium Hero Section */}
-      <section className="relative pt-6 pb-16 md:pt-10 md:pb-20 z-10">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-10 md:gap-16">
-          {/* Left Text Content */}
-          <div className="w-full md:w-1/2 text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white shadow-[0_8px_16px_rgba(0,0,0,0.06)] rounded-full text-xs md:text-sm mb-6 font-bold text-brand border border-gray-50 uppercase tracking-wide">
-              <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-              About Upsera
-            </div>
-            
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-[1.1] mb-5 tracking-tight">
-              Empowering <br/><span className="text-brand relative inline-block">
-                Digital Leaders
-                <svg className="absolute -bottom-1 left-0 w-full opacity-30" viewBox="0 0 300 20" fill="none"><path d="M5 15Q150 -5 295 15" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/></svg>
-              </span>
-            </h1>
-            
-            <p className="text-base md:text-lg text-gray-600 mb-8 max-w-lg leading-relaxed font-medium">
-              We're on a mission to bridge the digital skills gap and help individuals unlock their true potential in a fast-paced, tech-driven world.
-            </p>
-            
-            <div className="flex flex-wrap gap-4">
-              <button className="bg-brand text-white py-3 px-6 rounded-xl font-bold shadow-[0_12px_24px_rgba(38,34,98,0.25)] hover:shadow-[0_16px_32px_rgba(38,34,98,0.35)] hover:-translate-y-1 transition-all duration-300">
-                Join Our Team
-              </button>
-              <button className="bg-white text-gray-800 py-3 px-6 rounded-xl font-bold shadow-[0_12px_24px_rgba(0,0,0,0.06)] border border-gray-50 hover:shadow-[0_16px_32px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                Our Culture
-              </button>
-            </div>
-          </div>
-
-          {/* Right Image Content */}
-          <div className="w-full md:w-1/2 relative mt-12 md:mt-0">
-            {/* Main Image Card with heavy shadow */}
-            <div className="relative rounded-[32px] bg-white p-3 shadow-[0_20px_50px_rgba(0,0,0,0.12)] border border-white transform md:rotate-2 hover:rotate-0 transition-transform duration-700 mx-auto max-w-sm md:max-w-[420px]">
-               
-               {/* Decorative dots behind the image */}
-               <div className="absolute -top-8 -right-8 w-24 h-24 bg-[radial-gradient(#cbd5e1_3px,transparent_3px)] [background-size:20px_20px] -z-10 opacity-70"></div>
-               
-               {/* Image Container */}
-               <div className="rounded-[24px] overflow-hidden bg-white h-[350px] md:h-[450px] relative flex items-end justify-center">
-                  <img 
-                    src="/about-hero-girl.jpg" 
-                    alt="Upsera Team" 
-                    className="w-full h-full object-contain object-bottom scale-110 origin-bottom"
-                  />
-               </div>
-               
-               {/* Floating Stats Badge with Shadow */}
-               <div className="absolute -bottom-6 -left-6 md:-left-10 bg-white p-4 rounded-xl shadow-[0_15px_30px_rgba(0,0,0,0.12)] border border-gray-50 flex items-center gap-3 z-20 animate-float">
-                 <div className="w-12 h-12 rounded-full bg-[#f0fdf4] text-[#16a34a] flex items-center justify-center font-black text-xl shadow-inner">
-                   ✓
-                 </div>
-                 <div>
-                   <p className="font-black text-gray-900 text-base md:text-lg leading-tight">10,000+</p>
-                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">Students Trained</p>
-                 </div>
-               </div>
-
-               {/* Second Floating Element */}
-               <div className="absolute top-8 -right-6 md:-right-8 bg-white p-3 rounded-xl shadow-[0_15px_30px_rgba(0,0,0,0.12)] border border-gray-50 flex items-center gap-3 z-20 animate-float-delayed">
-                  <div className="w-8 h-8 rounded-full bg-[#eff6ff] text-[#2563eb] flex items-center justify-center">
-                    <Globe size={16} />
-                  </div>
-                  <div>
-                    <p className="font-bold text-gray-900 text-xs md:text-sm">Global Reach</p>
-                  </div>
-               </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section className="academy-banner">
+          <div className="academy-eyebrow">About Upsera</div>
+          <h1>Empowering <br/>
+                Digital Leaders</h1>
+          <p>We're on a mission to bridge the digital skills gap and help individuals unlock their true potential in a fast-paced, tech-driven world.</p>
+          <span className="banner-notch-label"><span aria-hidden="true">✦</span> How It Started</span>
+        </section>
 
       {/* Our Story Section */}
-      <section className="py-20 md:py-32 px-6 md:px-12 relative z-10">
+      <section id="our-story" className="py-20 md:py-32 px-6 md:px-12 relative z-10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 md:mb-24">
             <h2 className="text-4xl md:text-5xl font-extrabold text-brand mb-6">How It Started</h2>
             <div className="w-24 h-1.5 bg-brand mx-auto rounded-full"></div>
           </div>
           
-          <div className="flex flex-col gap-12 md:gap-20 max-w-5xl mx-auto">
+          <div className="academy-story-grid">
             {/* Block 1 */}
             <div className="flex flex-col md:flex-row gap-6 md:gap-16 items-start">
               <div className="w-full md:w-1/3">
@@ -224,6 +161,7 @@ const About = () => {
           </div>
         </div>
       </section>
+      <AboutLearning />
 
       {/* Our Team Section */}
       <section className="py-16 md:py-24 px-4 sm:px-6 md:px-12 relative z-10 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/60 border-t border-slate-100 overflow-hidden">
@@ -357,6 +295,15 @@ const About = () => {
         </div>
       </section>
 
+      <section className="about-team-strip" aria-label="Upsera team">
+        <img src="/about-hero-girl.jpg" alt="Upsera Team" />
+        <div><strong>10,000+ Students Trained</strong><span>Global Reach</span></div>
+        <div className="about-team-links">
+          <Link to="/contact">Join Our Team</Link>
+          <a href="#our-story">Our Culture</a>
+        </div>
+      </section>
+      <AboutCounselling />
       <Footer />
     </div>
   );

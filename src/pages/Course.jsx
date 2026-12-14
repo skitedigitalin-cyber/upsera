@@ -1,3 +1,5 @@
+import MobileNavigation from '../components/MobileNavigation';
+import { CourseEmployers } from '../components/PublicDesignSections';
 import React, { useState } from 'react';
 import { 
   Menu, 
@@ -306,21 +308,10 @@ function Course() {
       <div className="brand-glow glow-4" />
 
       {/* Mobile Sidebar Menu */}
-      <div 
-        className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${
-          isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`} 
-        onClick={() => setIsMobileMenuOpen(false)}
-      >
-        <div 
-          className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${
-            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`} 
-          onClick={(e) => e.stopPropagation()}
-        >
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button 
+            <button aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)} 
               className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition"
             >
@@ -341,8 +332,7 @@ function Course() {
               Enquire Now
             </a>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Header & Hero Background Container */}
       <div 
@@ -356,7 +346,7 @@ function Course() {
         <header className="custom-header">
           <div className="logo-container">
             <Link to="/">
-              <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+              <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
             </Link>
           </div>
           <nav className="nav-pill hidden md:flex">
@@ -366,10 +356,11 @@ function Course() {
             <Link to="/contact">Contact</Link>
           </nav>
           <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
             <a href="#enquire" className="header-btn hidden sm:inline-flex">
               Enquire Now
             </a>
-            <button 
+            <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen}
               className="md:hidden text-brand p-2" 
               onClick={() => setIsMobileMenuOpen(true)}
             >
@@ -379,29 +370,287 @@ function Course() {
         </header>
 
         {/* Hero Section (Pumo Inspired Structure in Upsera Brand System) */}
-        <section className="relative pt-6 pb-16 md:pt-10 md:pb-24 max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-4xl mx-auto">
+        <section className="academy-banner">
+          <div className="academy-eyebrow">Upsera Tech &amp; Marketing Campus</div>
+          <h1>Enhance Your Career Growth &amp; Expand Your Skill Set</h1>
+          <p>Discover our world-class certification programs tailored to advance your career with cutting-edge AI integration, expert practitioners, and flexible classroom learning in Coimbatore.</p>
+          <div className="catalog-notch-label"><Sparkles size={14} aria-hidden="true" />Upsera Course Catalog</div>
+        </section>
+      </div>
+
+      {/* Main Courses Catalog Section (Pumo Inspired Layout + Upsera Design) */}
+      <section className="py-20 scroll-mt-20" id="courses-catalog">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          
+          {/* Catalog Section Header */}
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight mb-3">
+              Explore Our 7 <span className="whitespace-nowrap">High-Growth</span> <span className="catalog-heading-line">Career Programs</span>
+            </h2>
+            <p className="text-gray-600 text-xs sm:text-sm font-medium leading-relaxed">
+              Every course at Upsera Academy is engineered with 70% practical drills, 1-on-1 industry mentorship, and verified agency internship certification.
+            </p>
+          </div>
+
+          {/* Interactive Category Filter Tabs + Search Controls */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white p-3 rounded-2xl border border-slate-200/90 shadow-2xs">
             
-            {/* Top Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-indigo-100 text-brand text-xs font-black tracking-widest uppercase mb-4 shadow-xs">
-              <Sparkles size={14} className="text-brand-light" />
-              <span>Upsera Tech &amp; Marketing Campus</span>
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+              {[
+                { id: 'all', label: 'All Courses (7)' },
+                { id: 'marketing', label: 'Marketing & Branding' },
+                { id: 'tech', label: 'Software & Mobile Tech' },
+                { id: 'creative', label: 'Design & Creative Media' }
+              ].map((tab) => {
+                const isActive = selectedCategory === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setSelectedCategory(tab.id)}
+                    className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-brand text-white shadow-sm'
+                        : 'bg-slate-50 hover:bg-slate-100 text-gray-700'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
 
+            {/* Live Search Input */}
+            <div className="relative w-full md:w-72">
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search skills or courses..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200/80 focus:outline-none focus:border-brand focus:bg-white text-gray-800 transition"
+              />
+            </div>
+
+          </div>
+
+          {/* 3 Flagship Courses Cards Showcase */}
+          <div className="catalog-rows space-y-8">
+            {filteredCourses.map((course) => (
+              <div 
+                key={course.id}
+                className="bg-white rounded-[28px] border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand/40 transition-all duration-300 overflow-hidden flex flex-col lg:flex-row group"
+              >
+                {/* Course Visual Banner (Left Side) */}
+                <div className="catalog-photo lg:w-5/12 relative min-h-[260px] lg:min-h-full overflow-hidden bg-slate-900">
+                  <img 
+                    src={course.image} 
+                    alt={course.title} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
+                  />
+                  {/* Dark Gradient Overlay for Readability */}
+                  <div className="catalog-photo-shade" />
+
+                  {/* Overlaid Badges */}
+                  <div className="catalog-rating absolute top-4 right-4">
+
+                    <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/90 text-white flex items-center gap-1 shadow-sm">
+                      <Star size={11} fill="currentColor" />
+                      {course.rating} ({course.reviewsCount})
+                    </span>
+                  </div>
+
+                  {/* Bottom Highlight Overlay in Visual */}
+                  <div className="catalog-photo-caption absolute bottom-4 left-4 right-4 text-white">
+                    <div className="inline-block text-[11px] font-black uppercase tracking-wider text-indigo-200 mb-1">
+                      {course.badge}
+                    </div>
+                    <div className="text-xs font-semibold text-slate-200 flex items-center gap-2">
+                      <Clock size={13} className="text-emerald-400" />
+                      <span>{course.duration}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Course Details Body (Right Side) */}
+                <div className="lg:w-7/12 p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <p className="catalog-category">{course.categoryLabel}</p>
+                    {/* Mode and Level Pills */}
+                    <div className="flex flex-wrap items-center gap-2 mb-3">
+                      <span className="text-[11px] font-bold text-brand bg-indigo-50 border border-indigo-100/90 px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                        <MapPin size={11} />
+                        {course.location}
+                      </span>
+                      <span className="text-[11px] font-bold text-gray-600 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                        {course.level}
+                      </span>
+                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">
+                        {course.nextBatch}
+                      </span>
+                    </div>
+
+                    {/* Course Headline */}
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-2.5 leading-snug">
+                      {course.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium mb-5">
+                      {course.desc}
+                    </p>
+
+                    {/* Core Skills Chips */}
+                    <div className="mb-5">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 mb-2">
+                        Key Technologies &amp; Agency Skills Covered:
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {course.skills.map((skill, sIdx) => (
+                          <span 
+                            key={sIdx}
+                            className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-gray-700 flex items-center gap-1"
+                          >
+                            <Check size={11} className="text-emerald-600" />
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Pumo-Style Pipe Separated Highlights */}
+                    <div className="p-3 rounded-2xl bg-slate-50/80 border border-slate-100 text-[11px] text-gray-600 font-medium leading-relaxed mb-6">
+                      <span className="font-extrabold text-brand">Program Deliverables: </span>
+                      {course.highlightsPipe}
+                    </div>
+                  </div>
+
+                  {/* Card Action Buttons (View Details + Enquire) */}
+                  <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="text-xs text-gray-500 font-medium">
+                      Includes <span className="font-bold text-gray-900">2-Month Live Agency Internship</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 w-full sm:w-auto">
+
+                      {course.detailsUrl && course.detailsUrl.startsWith('/') ? (
+                        <Link
+                          to={course.detailsUrl}
+                          className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-light text-white font-extrabold text-xs transition-all shadow-md text-center flex items-center justify-center gap-1.5 group cursor-pointer"
+                        >
+                          <span>View Course Details</span>
+                          <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                        </Link>
+                      ) : (
+                        <a
+                          href="#enquire"
+                          className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-light text-white font-extrabold text-xs transition-all shadow-md text-center flex items-center justify-center gap-1.5 group cursor-pointer"
+                        >
+                          <span>Apply &amp; Get Syllabus</span>
+                          <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                        </a>
+                      )}
+                      <a
+                        href="#enquire"
+                        className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-gray-800 font-extrabold text-xs transition-colors text-center cursor-pointer"
+                      >
+                        Enquire / Fees
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+
+
+      {/* Why Learn at Upsera Academy (The 4 Institutional Pillars) */}
+      <section className="campus-band py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-brand text-xs font-black tracking-widest uppercase mb-3 shadow-2xs">
+            <Sparkles size={14} className="text-brand-light" />
+            <span>The Upsera Standard</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight mb-3">
+            Why Upsera Academy is Coimbatore's #1 Practical Campus
+          </h2>
+          <p className="text-gray-600 text-xs sm:text-sm font-medium leading-relaxed">
+            Unlike traditional institutes that only teach theoretical concepts, Upsera trains you inside real production workflows.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-brand flex items-center justify-center mb-4">
+              <Laptop size={22} />
+            </div>
+            <h4 className="text-base font-extrabold text-gray-900 mb-2">
+              70% Practical vs 30% Theory
+            </h4>
+            <p className="text-xs text-gray-500 font-medium leading-relaxed">
+              Every class is paired with live exercises, real client ad budgets, and production code deployment.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-brand flex items-center justify-center mb-4">
+              <Briefcase size={22} />
+            </div>
+            <h4 className="text-base font-extrabold text-gray-900 mb-2">
+              2-Month Verified Internship
+            </h4>
+            <p className="text-xs text-gray-500 font-medium leading-relaxed">
+              Work directly inside an active digital agency, generating verified deliverables on live commercial client projects.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-brand flex items-center justify-center mb-4">
+              <Users size={22} />
+            </div>
+            <h4 className="text-base font-extrabold text-gray-900 mb-2">
+              Active Industry Practitioners
+            </h4>
+            <p className="text-xs text-gray-500 font-medium leading-relaxed">
+              Instructors are currently managing commercial ad spends and building modern software, not retired academics.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+              <Award size={22} />
+            </div>
+            <h4 className="text-base font-extrabold text-gray-900 mb-2">
+              100% Placement Drives
+            </h4>
+            <p className="text-xs text-gray-500 font-medium leading-relaxed">
+              Dedicated recruitment cell providing ATS-optimized resumes, boardroom mock interviews, and direct hiring calls.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Lead Capture Form Section ("Wait! Before You Go..." Pumo Inspired in Upsera Style) */}
+      <section className="academy-overview">
+          <div className="text-center max-w-4xl mx-auto">
+
+            {/* Top Pill Tag */}
+
+
             {/* Main Headline (Pumo Inspired Wording in Upsera Typography) */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold text-brand tracking-tight leading-[1.18] mb-4">
-              Enhance Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-brand-light to-indigo-600">Career Growth</span> &amp; Expand Your Skill Set
-            </h1>
-            
+
+
             {/* Signature Underline */}
             <div className="flex justify-center mb-6">
               <img src={underlineImg} alt="underline" className="w-[220px] object-contain" />
             </div>
 
             {/* Subtitle */}
-            <p className="text-gray-600 text-sm sm:text-base md:text-lg leading-relaxed font-medium max-w-2xl mx-auto mb-8">
-              Discover our world-class certification programs tailored to advance your career with cutting-edge AI integration, expert practitioners, and flexible classroom learning in Coimbatore.
-            </p>
+
 
             {/* Quick Action CTAs */}
             <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-12">
@@ -474,10 +723,7 @@ function Course() {
 
           </div>
         </section>
-      </div>
-
-      {/* Accreditations & Quality Assurance Ribbon (Pumo Inspired) */}
-      <section className="bg-white border-y border-slate-200/80 py-5">
+      <section aria-label="Accreditations and quality assurance" className="catalog-accreditations">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 md:gap-6 text-xs font-bold text-gray-500">
             <div className="flex items-center gap-2">
@@ -500,300 +746,7 @@ function Course() {
         </div>
       </section>
 
-      {/* Main Courses Catalog Section (Pumo Inspired Layout + Upsera Design) */}
-      <section className="py-20 scroll-mt-20" id="courses-catalog">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          
-          {/* Catalog Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-brand text-xs font-black tracking-widest uppercase mb-3 shadow-2xs">
-              <Sparkles size={14} className="text-brand-light" />
-              <span>Upsera Course Catalog</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight mb-3">
-              Explore Our 7 High-Growth Career Programs
-            </h2>
-            <p className="text-gray-600 text-xs sm:text-sm font-medium leading-relaxed">
-              Every course at Upsera Academy is engineered with 70% practical drills, 1-on-1 industry mentorship, and verified agency internship certification.
-            </p>
-          </div>
-
-          {/* Interactive Category Filter Tabs + Search Controls */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white p-3 rounded-2xl border border-slate-200/90 shadow-2xs">
-            
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-              {[
-                { id: 'all', label: 'All Courses (7)' },
-                { id: 'marketing', label: 'Marketing & Branding' },
-                { id: 'tech', label: 'Software & Mobile Tech' },
-                { id: 'creative', label: 'Design & Creative Media' }
-              ].map((tab) => {
-                const isActive = selectedCategory === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setSelectedCategory(tab.id)}
-                    className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-brand text-white shadow-sm'
-                        : 'bg-slate-50 hover:bg-slate-100 text-gray-700'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Live Search Input */}
-            <div className="relative w-full md:w-72">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input
-                type="text"
-                placeholder="Search skills or courses..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200/80 focus:outline-none focus:border-brand focus:bg-white text-gray-800 transition"
-              />
-            </div>
-
-          </div>
-
-          {/* 3 Flagship Courses Cards Showcase */}
-          <div className="space-y-8">
-            {filteredCourses.map((course) => (
-              <div 
-                key={course.id}
-                className="bg-white rounded-[28px] border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand/40 transition-all duration-300 overflow-hidden flex flex-col lg:flex-row group"
-              >
-                {/* Course Visual Banner (Left Side) */}
-                <div className="lg:w-5/12 relative min-h-[260px] lg:min-h-full overflow-hidden bg-slate-900">
-                  <img 
-                    src={course.image} 
-                    alt={course.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90"
-                  />
-                  {/* Dark Gradient Overlay for Readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent" />
-
-                  {/* Overlaid Badges */}
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/20">
-                      {course.categoryLabel}
-                    </span>
-                    <span className="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/90 text-white flex items-center gap-1 shadow-sm">
-                      <Star size={11} fill="currentColor" />
-                      {course.rating} ({course.reviewsCount})
-                    </span>
-                  </div>
-
-                  {/* Bottom Highlight Overlay in Visual */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <div className="inline-block text-[11px] font-black uppercase tracking-wider text-indigo-200 mb-1">
-                      {course.badge}
-                    </div>
-                    <div className="text-xs font-semibold text-slate-200 flex items-center gap-2">
-                      <Clock size={13} className="text-emerald-400" />
-                      <span>{course.duration}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Course Details Body (Right Side) */}
-                <div className="lg:w-7/12 p-6 sm:p-8 flex flex-col justify-between">
-                  <div>
-                    {/* Mode and Level Pills */}
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className="text-[11px] font-bold text-brand bg-indigo-50 border border-indigo-100/90 px-2.5 py-0.5 rounded-md flex items-center gap-1">
-                        <MapPin size={11} />
-                        {course.location}
-                      </span>
-                      <span className="text-[11px] font-bold text-gray-600 bg-slate-100 px-2.5 py-0.5 rounded-md">
-                        {course.level}
-                      </span>
-                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">
-                        {course.nextBatch}
-                      </span>
-                    </div>
-
-                    {/* Course Headline */}
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 group-hover:text-brand transition-colors mb-2.5 leading-snug">
-                      {course.title}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium mb-5">
-                      {course.desc}
-                    </p>
-
-                    {/* Core Skills Chips */}
-                    <div className="mb-5">
-                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-gray-400 mb-2">
-                        Key Technologies &amp; Agency Skills Covered:
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {course.skills.map((skill, sIdx) => (
-                          <span 
-                            key={sIdx}
-                            className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-gray-700 flex items-center gap-1"
-                          >
-                            <Check size={11} className="text-emerald-600" />
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Pumo-Style Pipe Separated Highlights */}
-                    <div className="p-3 rounded-2xl bg-slate-50/80 border border-slate-100 text-[11px] text-gray-600 font-medium leading-relaxed mb-6">
-                      <span className="font-extrabold text-brand">Program Deliverables: </span>
-                      {course.highlightsPipe}
-                    </div>
-                  </div>
-
-                  {/* Card Action Buttons (View Details + Enquire) */}
-                  <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div className="text-xs text-gray-500 font-medium">
-                      Includes <span className="font-bold text-gray-900">2-Month Live Agency Internship</span>
-                    </div>
-                    <div className="flex items-center gap-2.5 w-full sm:w-auto">
-                      <a
-                        href="#enquire"
-                        className="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-gray-800 font-extrabold text-xs transition-colors text-center cursor-pointer"
-                      >
-                        Enquire / Fees
-                      </a>
-                      {course.detailsUrl && course.detailsUrl.startsWith('/') ? (
-                        <Link
-                          to={course.detailsUrl}
-                          className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-light text-white font-extrabold text-xs transition-all shadow-md text-center flex items-center justify-center gap-1.5 group cursor-pointer"
-                        >
-                          <span>View Course Details</span>
-                          <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
-                        </Link>
-                      ) : (
-                        <a
-                          href="#enquire"
-                          className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-light text-white font-extrabold text-xs transition-all shadow-md text-center flex items-center justify-center gap-1.5 group cursor-pointer"
-                        >
-                          <span>Apply &amp; Get Syllabus</span>
-                          <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* Recruiter Placement Marquee: "Where Do Our Students Work?" (Pumo Inspired) */}
-      <section className="py-14 bg-white border-y border-slate-200/80 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-8 text-center">
-          <div className="text-xs font-black uppercase tracking-widest text-brand mb-1.5">
-            Verified Recruitment Network
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
-            Where Do Our Students Work?
-          </h3>
-          <p className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
-            Our alumni are hired by leading digital agencies, growth startups, and corporate tech enterprises across India.
-          </p>
-        </div>
-
-        {/* Dual Recruiter Track */}
-        <div className="space-y-3 select-none">
-          <div className="flex gap-4 animate-team-marquee">
-            {[...recruiterPartners, ...recruiterPartners].map((rec, rIdx) => (
-              <div 
-                key={`rec1-${rIdx}`}
-                className="px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-2xs flex items-center gap-3 shrink-0"
-              >
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 text-brand font-black text-xs flex items-center justify-center">
-                  {rec.name[0]}
-                </div>
-                <div>
-                  <div className="text-xs font-extrabold text-gray-900 whitespace-nowrap">{rec.name}</div>
-                  <div className="text-[10px] text-gray-400 font-medium whitespace-nowrap">{rec.domain}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Learn at Upsera Academy (The 4 Institutional Pillars) */}
-      <section className="py-20 max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-brand text-xs font-black tracking-widest uppercase mb-3 shadow-2xs">
-            <Sparkles size={14} className="text-brand-light" />
-            <span>The Upsera Standard</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand tracking-tight mb-3">
-            Why Upsera Academy is Coimbatore's #1 Practical Campus
-          </h2>
-          <p className="text-gray-600 text-xs sm:text-sm font-medium leading-relaxed">
-            Unlike traditional institutes that only teach theoretical concepts, Upsera trains you inside real production workflows.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-brand flex items-center justify-center mb-4">
-              <Laptop size={22} />
-            </div>
-            <h4 className="text-base font-extrabold text-gray-900 mb-2">
-              70% Practical vs 30% Theory
-            </h4>
-            <p className="text-xs text-gray-500 font-medium leading-relaxed">
-              Every class is paired with live exercises, real client ad budgets, and production code deployment.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-brand flex items-center justify-center mb-4">
-              <Briefcase size={22} />
-            </div>
-            <h4 className="text-base font-extrabold text-gray-900 mb-2">
-              2-Month Verified Internship
-            </h4>
-            <p className="text-xs text-gray-500 font-medium leading-relaxed">
-              Work directly inside an active digital agency, generating verified deliverables on live commercial client projects.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-brand flex items-center justify-center mb-4">
-              <Users size={22} />
-            </div>
-            <h4 className="text-base font-extrabold text-gray-900 mb-2">
-              Active Industry Practitioners
-            </h4>
-            <p className="text-xs text-gray-500 font-medium leading-relaxed">
-              Instructors are currently managing commercial ad spends and building modern software, not retired academics.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
-              <Award size={22} />
-            </div>
-            <h4 className="text-base font-extrabold text-gray-900 mb-2">
-              100% Placement Drives
-            </h4>
-            <p className="text-xs text-gray-500 font-medium leading-relaxed">
-              Dedicated recruitment cell providing ATS-optimized resumes, boardroom mock interviews, and direct hiring calls.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Lead Capture Form Section ("Wait! Before You Go..." Pumo Inspired in Upsera Style) */}
+      <CourseEmployers partners={recruiterPartners} />
       <section className="py-20 scroll-mt-20" id="enquire">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="bg-gradient-to-br from-[#262262] via-[#201c54] to-[#15123d] text-white rounded-[36px] p-8 sm:p-12 lg:p-16 shadow-2xl border border-white/10 relative overflow-hidden">

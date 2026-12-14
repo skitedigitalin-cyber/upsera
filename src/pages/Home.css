@@ -334,9 +334,6 @@
 
 /* Responsive Layouts (Mobile) */
 @media (max-width: 768px) {
-  .nav-pill {
-    display: none !important; /* Force hide to prevent overriding tailwind's hidden */
-  }
   .custom-header {
     padding: 12px 20px;
   }

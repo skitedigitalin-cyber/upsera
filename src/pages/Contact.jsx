@@ -1,3 +1,5 @@
+import MobileNavigation from '../components/MobileNavigation';
+import { ContactExtras } from '../components/PublicDesignSections';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Mail, Phone, MapPin, Send } from 'lucide-react';
@@ -43,11 +45,10 @@ const Contact = () => {
       <div className="brand-glow glow-3"></div>
       
       {/* Mobile Sidebar Menu */}
-      <div className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => setIsMobileMenuOpen(false)}>
-        <div className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`} onClick={(e) => e.stopPropagation()}>
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button onClick={() => setIsMobileMenuOpen(false)} className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition">
+            <button aria-label="Close menu" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition">
               <X size={24} />
             </button>
           </div>
@@ -61,14 +62,13 @@ const Contact = () => {
               Enroll Now
             </button>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Custom Header using Home.css styling */}
       <header className="custom-header relative z-10">
         <div className="logo-container">
           <Link to="/">
-            <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+            <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
           </Link>
         </div>
         <nav className="nav-pill hidden md:flex">
@@ -78,33 +78,24 @@ const Contact = () => {
           <Link to="/contact" className="text-brand">Contact</Link>
         </nav>
         <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
           <button className="btn-enroll hidden md:block">
             Enroll Now
           </button>
-          <button onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition">
+          <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen} onClick={() => setIsMobileMenuOpen(true)} className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition">
             <Menu size={28} />
           </button>
         </div>
       </header>
 
       {/* Contact Hero Section */}
-      <section className="relative pt-10 pb-16 md:pt-16 md:pb-24 z-10 text-center px-6">
-        <div className="max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white shadow-[0_8px_16px_rgba(0,0,0,0.06)] rounded-full text-xs md:text-sm mb-6 font-bold text-brand border border-gray-50 uppercase tracking-wide">
-            <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
-            Get In Touch
-          </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-[1.1] mb-6 tracking-tight">
-            Let's Start a <br/><span className="text-brand relative inline-block mt-2">
-              Conversation
-              <svg className="absolute -bottom-1 left-0 w-full opacity-30" viewBox="0 0 300 20" fill="none"><path d="M5 15Q150 -5 295 15" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/></svg>
-            </span>
-          </h1>
-          <p className="text-base md:text-lg text-gray-600 max-w-xl mx-auto font-medium">
-            Have questions about our courses or want to explore partnership opportunities? We'd love to hear from you.
-          </p>
-        </div>
-      </section>
+      <section className="academy-banner">
+          <div className="academy-eyebrow">Get In Touch</div>
+          <h1>Let's Start a <br/>
+              Conversation</h1>
+          <p>Have questions about our courses or want to explore partnership opportunities? We'd love to hear from you.</p>
+          <span className="banner-notch-label"><span aria-hidden="true">✦</span> Get in Touch</span>
+        </section>
 
       {/* Contact Content Section */}
       <section className="relative pb-24 md:pb-32 px-6 md:px-12 z-10">
@@ -193,6 +184,7 @@ const Contact = () => {
         </div>
       </section>
 
+      <ContactExtras />
       <Footer />
     </div>
   );

@@ -1,3 +1,4 @@
+import MobileNavigation from '../components/MobileNavigation';
 import React, { useState, useEffect } from 'react';
 import { 
   Menu, 
@@ -600,21 +601,10 @@ function FullStackCourse() {
       <div className="brand-glow glow-4" />
 
       {/* Mobile Sidebar Menu */}
-      <div 
-        className={`fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300 md:hidden ${
-          isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`} 
-        onClick={() => setIsMobileMenuOpen(false)}
-      >
-        <div 
-          className={`fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[210] transform transition-transform duration-300 ease-in-out flex flex-col ${
-            isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`} 
-          onClick={(e) => e.stopPropagation()}
-        >
+      <MobileNavigation open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <div className="flex justify-between items-center p-6 border-b border-gray-100">
             <span className="font-bold text-brand text-xl">Menu</span>
-            <button 
+            <button aria-label="Close menu"
               onClick={() => setIsMobileMenuOpen(false)} 
               className="text-gray-400 hover:text-brand bg-gray-50 p-2 rounded-lg transition"
             >
@@ -635,8 +625,7 @@ function FullStackCourse() {
               Enquire Now
             </a>
           </nav>
-        </div>
-      </div>
+      </MobileNavigation>
 
       {/* Header Container with Background */}
       <div 
@@ -650,7 +639,7 @@ function FullStackCourse() {
         <header className="custom-header">
           <div className="logo-container">
             <Link to="/">
-              <img src="/logo.png" alt="Upsera Logo" className="custom-logo" />
+              <img src="/redesign-home/logo-white.png" alt="Upsera Logo" className="custom-logo" />
             </Link>
           </div>
           <nav className="nav-pill hidden md:flex">
@@ -660,10 +649,11 @@ function FullStackCourse() {
             <Link to="/contact">Contact</Link>
           </nav>
           <div className="flex items-center gap-4">
+            <a className="academy-header-phone" href="tel:+919360514241">+91 93605 14241</a>
             <a href="#enquire-now" className="header-btn hidden sm:inline-flex">
               Enquire Now
             </a>
-            <button 
+            <button aria-label="Open menu" aria-controls="mobile-navigation" aria-expanded={isMobileMenuOpen}
               className="md:hidden text-brand p-2 rounded-lg bg-gray-100 shadow-sm cursor-pointer hover:bg-gray-200 transition"
               onClick={() => setIsMobileMenuOpen(true)}
             >
@@ -673,127 +663,18 @@ function FullStackCourse() {
         </header>
 
         {/* Hero Section */}
-        <section className="relative w-full pt-4 pb-14 md:pb-24">
-          <div className="max-w-7xl mx-auto px-4 md:px-12">
-            
-            {/* Breadcrumb Navigation */}
-            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
-              <Link to="/" className="hover:text-brand font-medium">Home</Link>
-              <span>/</span>
-              <Link to="/courses" className="hover:text-brand font-medium">Courses</Link>
-              <span>/</span>
-              <span className="text-brand font-bold">Full Stack Course in Coimbatore</span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              {/* Left Column: Heading & CTAs */}
-              <div className="lg:col-span-7 flex flex-col items-start text-left">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand/5 border border-brand/15 text-brand text-xs font-black tracking-wider uppercase mb-4 shadow-xs">
-                  <Sparkles size={14} className="text-brand-light animate-pulse" />
-                  <span>Full Stack Development Training in Coimbatore</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-black text-brand leading-[1.15] tracking-tight mb-4">
-                  Best Full Stack Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-brand-light to-indigo-600">Course in Coimbatore</span> with AI &amp; Vibe Coding
-                </h1>
-
-                <p className="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-3">
-                  Learn Full Stack Development with AI &amp; Vibe Coding. Build Your Career
-                </p>
-
-                <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-6 font-medium max-w-2xl">
-                  Get Trained in Full Stack Development using HTML, CSS, JavaScript, React.js, Node.js, Python and also AI-powered Vibe Coding at Upsera Academy, Coimbatore. Get trained in real-life projects, develop cutting-edge technologies, and get ready for jobs through the best full stack developer course in Coimbatore.
-                </p>
-
-                {/* Rating & Highlight Bar */}
-                <div className="flex items-center gap-4 flex-wrap mb-7 bg-white/80 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/80 shadow-xs w-full sm:w-auto">
-                  <div className="flex items-center gap-1.5 pr-4 border-r border-slate-200">
-                    <div className="flex text-amber-400">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={16} fill="currentColor" />
-                      ))}
-                    </div>
-                    <span className="text-xs font-black text-gray-900">Ratings &amp; Reviews</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                    <Award size={16} className="text-brand-light" />
-                    <span>30% Theory · 70% Practical · 1M Training + 2M Internship</span>
-                  </div>
-                </div>
-
-                {/* Action CTAs */}
-                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
-                  <a 
-                    href="#enquire-now"
-                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
-                  >
-                    <span>Enquire Now</span>
-                    <ArrowRight size={18} />
-                  </a>
-                  <a 
-                    href="tel:+919360514241"
-                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
-                  >
-                    <Phone size={17} />
-                    <span>Contact Upsera Academy</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Column: Visual Developer Studio Showcase */}
-              <div className="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
-                <div className="relative w-full max-w-[460px] rounded-[32px] overflow-hidden bg-white border-2 border-indigo-200/80 shadow-2xl flex flex-col group">
-                  <div className="bg-gradient-to-r from-[#262262] to-[#36308a] px-5 py-3 flex items-center justify-between text-white">
-                    <div className="flex items-center gap-2">
-                      <Code2 size={15} className="text-indigo-200" />
-                      <span className="text-xs font-bold tracking-wide">Full Stack + AI &amp; Vibe Coding</span>
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">
-                      Upsera Academy
-                    </span>
-                  </div>
-
-                  <div className="relative overflow-hidden aspect-[16/11]">
-                    <img 
-                      src={fullstackHeroImg} 
-                      alt="Upsera Academy Full Stack Developer Training in Coimbatore" 
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" 
-                    />
-                  </div>
-
-                  <div className="bg-white p-4 sm:p-5 border-t border-slate-100 text-left">
-                    <div className="grid grid-cols-2 gap-2 text-[11px] font-bold text-gray-700">
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>HTML, CSS &amp; JavaScript</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>React.js, Node.js &amp; MERN</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>AI &amp; Vibe Coding</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        <CheckCircle2 size={13} className="text-brand shrink-0" />
-                        <span>2 Months Real Internship</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
+        <section className="academy-banner">
+          <div className="academy-eyebrow">Full Stack Development Training in Coimbatore</div>
+          <h1>Best Full Stack Development Course in Coimbatore with AI &amp; Vibe Coding</h1>
+          <p>Learn Full Stack Development with AI &amp; Vibe Coding. Build Your Career</p>
+          <span className="banner-notch-label"><span aria-hidden="true">✦</span> Course Overview</span>
         </section>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-12 relative z-10">
 
         {/* Section: Our Learning Approach (Page 2) */}
-        <section className="mb-24 relative">
+        <section className="pdf-learning mb-24 relative">
           <div className="bg-gradient-to-br from-white via-indigo-50/30 to-white rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm relative overflow-hidden">
             <div className="max-w-3xl mb-8">
               <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
@@ -808,16 +689,18 @@ function FullStackCourse() {
             </div>
 
             {/* 4 Pillars Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div className="learning-panels">
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-brand mb-1">30%</div>
                 <div className="text-xs font-bold text-gray-800">Concept Theory</div>
                 <div className="text-[11px] text-gray-500 mt-1">Deep fundamentals &amp; architectural patterns</div>
+              <ul className="learning-points"><li>How the web works: browsers, servers, HTTP &amp; DNS</li><li>JavaScript fundamentals &amp; programming logic</li><li>Database design, data modelling &amp; API architecture</li><li>Prompt engineering for AI-assisted coding</li></ul>
               </div>
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-brand mb-1">70%</div>
                 <div className="text-xs font-bold text-gray-800">Hands-on Drills</div>
                 <div className="text-[11px] text-gray-500 mt-1">Live codebases, APIs &amp; debugging sessions</div>
+              <ul className="learning-points"><li>Build responsive interfaces in React.js</li><li>Create REST APIs with Node.js &amp; Express</li><li>Ship MERN apps with authentication &amp; MongoDB Atlas</li><li>Deploy to the cloud with Git &amp; GitHub workflows</li></ul>
               </div>
               <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
                 <div className="text-3xl font-black text-indigo-600 mb-1">1 Month</div>
@@ -832,6 +715,197 @@ function FullStackCourse() {
             </div>
           </div>
         </section>
+        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start scroll-mt-20">
+          <h2 className="curriculum-title">Course Curriculum</h2>
+          {/* Left: Course Modules Accordion */}
+          <div className="flex flex-col items-center md:items-start">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Modules
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="flex flex-col gap-3 w-full">
+              {courseModules.map((module, idx) => (
+                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => toggleModuleAccordion(idx)}
+                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
+                  >
+                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
+                    <ChevronDown
+                      size={20}
+                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  <div
+                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
+                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
+                        <ul className="flex flex-col gap-2.5">
+                          {module.topics.map((topic, tIdx) => (
+                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
+                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
+                              <span>{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Course Overview */}
+          <div className="flex flex-col items-center md:items-start sticky top-28">
+            <div className="flex flex-col items-center mb-6">
+              <h2 className="text-2xl font-bold text-brand">
+                Course Overview
+              </h2>
+              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
+            </div>
+
+            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
+              <p>
+                The Full Stack Development Training is designed to provide knowledge on all the necessary concepts, technologies, and tools needed for building web applications. Technologies such as HTML, CSS, JavaScript, React.js, Node.js, Python &amp; MERN Stack can be learned in this course and become a Full Stack Developer.
+              </p>
+              <p>
+                Students will learn Front End Development, Back End Development, Database Management, API, AI-powered software development, and Vibe Coding in this course.
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Award size={18} className="text-brand-light" />
+                  <span>ISO Certified</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <MonitorPlay size={18} className="text-brand-light" />
+                  <span>Online &amp; Offline Classes</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Briefcase size={18} className="text-brand-light" />
+                  <span>Placement Support</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                  <Users size={18} className="text-brand-light" />
+                  <span>1:1 Doubt Clearing</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <a
+                  href="#enquire-now"
+                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+                >
+                  <span>Download Detailed Syllabus &amp; Enquire</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section className="mb-24 scroll-mt-20" id="career-opportunities">
+          <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm">
+            <div className="max-w-3xl mb-8">
+              <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                Career Opportunities
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
+                Career Opportunities After Completing a Full Stack Course in Coimbatore
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
+                A Full Stack Developer course in Coimbatore helps students explore exciting career opportunities in web development, software development, MERN Stack &amp; AI-powered application development.
+              </p>
+            </div>
+
+            <div>
+              <div className="text-xs font-black uppercase tracking-wider text-gray-400 mb-4">
+                Popular Career Roles
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {careerRoles.map((role, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all flex items-center gap-3"
+                  >
+                    <div className="w-8 h-8 rounded-xl bg-indigo-50 text-brand flex items-center justify-center font-black text-xs shrink-0">
+                      <Briefcase size={15} />
+                    </div>
+                    <div className="text-sm font-black text-gray-900">{role}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+        <div className="course-outcomes-eligibility">
+        <section className="paired-outcomes">
+          <div className="bg-gradient-to-br from-indigo-950 via-brand to-[#15123d] text-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-white/10">
+            <span className="text-[11px] font-black tracking-widest text-indigo-300 uppercase bg-white/10 px-3 py-1 rounded-full">
+              What You Will Achieve
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mt-3 mb-8 text-white">
+              Outcomes of the Course
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {courseOutcomes.map((item) => (
+                <div
+                  key={item.num}
+                  className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-all"
+                >
+                  <div className="text-2xl font-black text-indigo-300 mb-2">{item.num}</div>
+                  <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="mb-24 scroll-mt-20" id="who-can-join">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+              Audience Eligibility
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
+              Who Can Join This Full Stack Training in Coimbatore?
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
+              The Best Full Stack Course in Coimbatore at Upsera Academy is ideal for individuals interested in acquiring the necessary skills required in web development, learning new technologies &amp; even exploring career prospects within the IT industry.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {whoCanJoin.map((w) => {
+              const IconComp = w.icon;
+              return (
+                <div
+                  key={w.num}
+                  className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs text-center flex flex-col items-center hover:shadow-md hover:border-brand/40 transition"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center mb-3">
+                    <IconComp size={22} />
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-black text-gray-900 mb-1">
+                    {w.title}
+                  </h3>
+                  <p className="text-[11px] text-gray-500 leading-tight font-medium">
+                    {w.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        </div>
 
         {/* Section: Student Success Stories (Matching Digital Marketing Layout) */}
         <section className="mb-24">
@@ -976,66 +1050,9 @@ function FullStackCourse() {
         </section>
 
         {/* Section: Career Opportunities & Popular Career Roles (PDF Pages 5-6) */}
-        <section className="mb-24 scroll-mt-20" id="career-opportunities">
-          <div className="bg-white rounded-[32px] p-6 sm:p-10 border border-slate-200/80 shadow-sm">
-            <div className="max-w-3xl mb-8">
-              <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-                Career Opportunities
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
-                Career Opportunities After Completing a Full Stack Course in Coimbatore
-              </h2>
-              <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
-                A Full Stack Developer course in Coimbatore helps students explore exciting career opportunities in web development, software development, MERN Stack &amp; AI-powered application development.
-              </p>
-            </div>
 
-            <div>
-              <div className="text-xs font-black uppercase tracking-wider text-gray-400 mb-4">
-                Popular Career Roles
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {careerRoles.map((role, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all flex items-center gap-3"
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-indigo-50 text-brand flex items-center justify-center font-black text-xs shrink-0">
-                      <Briefcase size={15} />
-                    </div>
-                    <div className="text-sm font-black text-gray-900">{role}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Section: Outcomes of the Course (PDF Pages 6-7) */}
-        <section className="mb-24">
-          <div className="bg-gradient-to-br from-indigo-950 via-brand to-[#15123d] text-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-white/10">
-            <span className="text-[11px] font-black tracking-widest text-indigo-300 uppercase bg-white/10 px-3 py-1 rounded-full">
-              What You Will Achieve
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mt-3 mb-8 text-white">
-              Outcomes of the Course
-            </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {courseOutcomes.map((item) => (
-                <div
-                  key={item.num}
-                  className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition-all"
-                >
-                  <div className="text-2xl font-black text-indigo-300 mb-2">{item.num}</div>
-                  <p className="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* Section: What Are the Common Things You Can Learn in a MERN Stack Course in Coimbatore? (PDF Pages 7-8) */}
         <section className="mb-24">
@@ -1134,101 +1151,7 @@ function FullStackCourse() {
         </section>
 
         {/* Section: Course Modules & Course Overview (Matching Digital Marketing Standard Layout) */}
-        <section id="curriculum" className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 mb-24 items-start scroll-mt-20">
-          {/* Left: Course Modules Accordion */}
-          <div className="flex flex-col items-center md:items-start">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Modules
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
 
-            <div className="flex flex-col gap-3 w-full">
-              {courseModules.map((module, idx) => (
-                <div key={idx} className="rounded-xl overflow-hidden shadow-md border border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => toggleModuleAccordion(idx)}
-                    className="w-full bg-brand text-white py-4 px-6 flex items-center justify-between font-semibold text-left cursor-pointer hover:bg-brand-light transition-colors duration-200"
-                  >
-                    <span className="text-sm sm:text-base">{idx + 1}. {module.title}</span>
-                    <ChevronDown
-                      size={20}
-                      className={`transition-transform duration-300 flex-shrink-0 ml-2 ${openModuleAccordion === idx ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-
-                  <div
-                    className="grid transition-[grid-template-rows] duration-300 ease-in-out"
-                    style={{ gridTemplateRows: openModuleAccordion === idx ? '1fr' : '0fr' }}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="p-5 bg-slate-50/70 border-t border-slate-100">
-                        <ul className="flex flex-col gap-2.5">
-                          {module.topics.map((topic, tIdx) => (
-                            <li key={tIdx} className="flex items-start gap-2.5 text-gray-700 text-xs sm:text-sm font-medium">
-                              <CheckCircle2 size={16} className="text-brand shrink-0 mt-0.5" />
-                              <span>{topic}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right: Course Overview */}
-          <div className="flex flex-col items-center md:items-start sticky top-28">
-            <div className="flex flex-col items-center mb-6">
-              <h2 className="text-2xl font-bold text-brand">
-                Course Overview
-              </h2>
-              <img src={underlineImg} alt="underline" className="w-[140px] mt-0 ml-6 object-contain" />
-            </div>
-
-            <div className="w-full bg-gradient-to-br from-white to-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-5 text-gray-600 text-sm sm:text-base leading-relaxed font-medium">
-              <p>
-                The Full Stack Development Training is designed to provide knowledge on all the necessary concepts, technologies, and tools needed for building web applications. Technologies such as HTML, CSS, JavaScript, React.js, Node.js, Python &amp; MERN Stack can be learned in this course and become a Full Stack Developer.
-              </p>
-              <p>
-                Students will learn Front End Development, Back End Development, Database Management, API, AI-powered software development, and Vibe Coding in this course.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Award size={18} className="text-brand-light" />
-                  <span>ISO Certified</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <MonitorPlay size={18} className="text-brand-light" />
-                  <span>Online &amp; Offline Classes</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Briefcase size={18} className="text-brand-light" />
-                  <span>Placement Support</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-brand">
-                  <Users size={18} className="text-brand-light" />
-                  <span>1:1 Doubt Clearing</span>
-                </div>
-              </div>
-
-              <div className="pt-4">
-                <a
-                  href="#enquire-now"
-                  className="w-full bg-brand hover:bg-brand-light text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
-                >
-                  <span>Download Detailed Syllabus &amp; Enquire</span>
-                  <ArrowRight size={16} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* Section: Tools & Technologies (Page 12-13) */}
         <section className="mb-24 scroll-mt-20" id="tools-technologies">
@@ -1444,41 +1367,7 @@ function FullStackCourse() {
         </section>
 
         {/* Section: Who Can Join (Page 17) */}
-        <section className="mb-24 scroll-mt-20" id="who-can-join">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-[11px] font-black tracking-widest text-brand uppercase bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
-              Audience Eligibility
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-brand mt-3 mb-3">
-              Who Can Join This Full Stack Training in Coimbatore?
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-medium leading-relaxed">
-              The Best Full Stack Course in Coimbatore at Upsera Academy is ideal for individuals interested in acquiring the necessary skills required in web development, learning new technologies &amp; even exploring career prospects within the IT industry.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {whoCanJoin.map((w) => {
-              const IconComp = w.icon;
-              return (
-                <div 
-                  key={w.num}
-                  className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-2xs text-center flex flex-col items-center hover:shadow-md hover:border-brand/40 transition"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-indigo-50 text-brand flex items-center justify-center mb-3">
-                    <IconComp size={22} />
-                  </div>
-                  <h3 className="text-xs sm:text-sm font-black text-gray-900 mb-1">
-                    {w.title}
-                  </h3>
-                  <p className="text-[11px] text-gray-500 leading-tight font-medium">
-                    {w.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
 
         {/* Section: Certification (Page 18) */}
         <section className="mb-24">
@@ -1884,6 +1773,114 @@ function FullStackCourse() {
 
       </div>
 
+      <section className="academy-overview">
+          <div className="max-w-7xl mx-auto px-4 md:px-12">
+
+            {/* Breadcrumb Navigation */}
+            <div className="flex items-center gap-2 text-xs text-gray-500 mb-6 flex-wrap">
+              <Link to="/" className="hover:text-brand font-medium">Home</Link>
+              <span>/</span>
+              <Link to="/courses" className="hover:text-brand font-medium">Courses</Link>
+              <span>/</span>
+              <span className="text-brand font-bold">Full Stack Course in Coimbatore</span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+              {/* Left Column: Heading & CTAs */}
+              <div className="lg:col-span-7 flex flex-col items-start text-left">
+
+
+
+
+
+
+                <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed mb-6 font-medium max-w-2xl">
+                  Get Trained in Full Stack Development using HTML, CSS, JavaScript, React.js, Node.js, Python and also AI-powered Vibe Coding at Upsera Academy, Coimbatore. Get trained in real-life projects, develop cutting-edge technologies, and get ready for jobs through the best full stack developer course in Coimbatore.
+                </p>
+
+                {/* Rating & Highlight Bar */}
+                <div className="flex items-center gap-4 flex-wrap mb-7 bg-white/80 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/80 shadow-xs w-full sm:w-auto">
+                  <div className="flex items-center gap-1.5 pr-4 border-r border-slate-200">
+                    <div className="flex text-amber-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={16} fill="currentColor" />
+                      ))}
+                    </div>
+                    <span className="text-xs font-black text-gray-900">Ratings &amp; Reviews</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-brand">
+                    <Award size={16} className="text-brand-light" />
+                    <span>30% Theory · 70% Practical · 1M Training + 2M Internship</span>
+                  </div>
+                </div>
+
+                {/* Action CTAs */}
+                <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+                  <a
+                    href="#enquire-now"
+                    className="bg-brand hover:bg-brand-light text-white font-black py-4 px-8 rounded-full shadow-lg shadow-brand/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 text-sm sm:text-base cursor-pointer"
+                  >
+                    <span>Enquire Now</span>
+                    <ArrowRight size={18} />
+                  </a>
+                  <a
+                    href="tel:+919360514241"
+                    className="bg-white hover:bg-gray-50 text-brand font-bold py-4 px-7 rounded-full border border-gray-200 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base"
+                  >
+                    <Phone size={17} />
+                    <span>Contact Upsera Academy</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Column: Visual Developer Studio Showcase */}
+              <div className="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
+                <div className="relative w-full max-w-[460px] rounded-[32px] overflow-hidden bg-white border-2 border-indigo-200/80 shadow-2xl flex flex-col group">
+                  <div className="bg-gradient-to-r from-[#262262] to-[#36308a] px-5 py-3 flex items-center justify-between text-white">
+                    <div className="flex items-center gap-2">
+                      <Code2 size={15} className="text-indigo-200" />
+                      <span className="text-xs font-bold tracking-wide">Full Stack + AI &amp; Vibe Coding</span>
+                    </div>
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-white/15 px-2.5 py-0.5 rounded-full">
+                      Upsera Academy
+                    </span>
+                  </div>
+
+                  <div className="relative overflow-hidden aspect-[16/11]">
+                    <img
+                      src={fullstackHeroImg}
+                      alt="Upsera Academy Full Stack Developer Training in Coimbatore"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+
+                  <div className="bg-white p-4 sm:p-5 border-t border-slate-100 text-left">
+                    <div className="grid grid-cols-2 gap-2 text-[11px] font-bold text-gray-700">
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>HTML, CSS &amp; JavaScript</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>React.js, Node.js &amp; MERN</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>AI &amp; Vibe Coding</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        <CheckCircle2 size={13} className="text-brand shrink-0" />
+                        <span>2 Months Real Internship</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
       <Footer />
     </div>
   );
