@@ -2,7 +2,7 @@ import MobileNavigation from '../components/MobileNavigation';
 import { AboutCounselling, AboutLearning } from '../components/PublicDesignSections';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Globe, BadgeCheck, Sparkles } from 'lucide-react';
+import { Menu, X, Eye, Lightbulb, Globe, BadgeCheck, Sparkles } from 'lucide-react';
 import Footer from '../components/Footer';
 import './About.css';
 
@@ -126,6 +126,7 @@ const About = () => {
             {/* Block 1 */}
             <div className="flex flex-col md:flex-row gap-6 md:gap-16 items-start">
               <div className="w-full md:w-1/3">
+                <Eye className="story-card-icon" size={20} aria-hidden="true" />
                 <h3 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-brand pl-5 mt-1">The Observation</h3>
               </div>
               <div className="w-full md:w-2/3">
@@ -138,6 +139,7 @@ const About = () => {
             {/* Block 2 */}
             <div className="flex flex-col md:flex-row gap-6 md:gap-16 items-start">
               <div className="w-full md:w-1/3">
+                <Lightbulb className="story-card-icon" size={20} aria-hidden="true" />
                 <h3 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-brand pl-5 mt-1">The Inception</h3>
               </div>
               <div className="w-full md:w-2/3">
@@ -150,6 +152,7 @@ const About = () => {
             {/* Block 3 */}
             <div className="flex flex-col md:flex-row gap-6 md:gap-16 items-start">
               <div className="w-full md:w-1/3">
+                <Globe className="story-card-icon" size={20} aria-hidden="true" />
                 <h3 className="text-2xl md:text-3xl font-bold text-gray-800 border-l-4 border-brand pl-5 mt-1">The Impact</h3>
               </div>
               <div className="w-full md:w-2/3">

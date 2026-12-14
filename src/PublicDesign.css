@@ -6,7 +6,7 @@
   --pdf-paper: #f0f1f6;
   --pdf-line: #e1e3ee;
   --pdf-accent: #5148d8;
-  --pdf-gradient: linear-gradient(135deg, #5148d8, #231d65 65%, #110d35);
+  --pdf-gradient: linear-gradient(145deg, #625ae9 0%, #373184 36%, #241f57 60%, #100d31 100%);
   --pdf-ribs: repeating-linear-gradient(90deg, transparent 0, #ffffff12 80px, #08062054 81px, transparent 88px),
     radial-gradient(ellipse at 50% 105%, #6c5ee0, transparent 65%), #100e30;
   background: var(--pdf-paper);
@@ -213,21 +213,20 @@
 .academy-eyebrow b { color: #bcb5ff; }
 .pdf-public .academy-banner h1 {
   margin: 17px auto 14px;
-  max-width: 960px;
+  max-width: 1000px;
   color: white;
-  font-size: clamp(35px, 4vw, 56px);
+  font-size: clamp(35px, 4vw, 54px);
   line-height: 1.05;
-  font-weight: 650;
-  text-wrap: balance;
+  font-weight: 600;
 }
-.academy-banner > p { max-width: 850px; color: #dedceb; line-height: 1.55; }
+.academy-banner > p { max-width: 960px; font-size: 15.5px; color: #c7c4d7; line-height: 1.55; }
 .academy-overview { width: min(1240px, calc(100% - 40px)); margin: 55px auto; padding: clamp(16px, 3vw, 45px); background: var(--academy-surface); border-radius: 24px; }
 .academy-masthead { min-height: 1180px; padding: 166px 20px 96px; }
 .masthead-notch-label { position: absolute; z-index: 1; bottom: 18px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid #dcdee8; border-radius: 999px; color: #211d47; background: #e8eaf2; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; }
 .masthead-notch-label > span { color: #6158bf; }
 @media (min-width: 851px) {
   .academy-masthead .masthead-stage { margin-top: -5px; }
-  .academy-masthead { background: repeating-linear-gradient(90deg, transparent 0, #ffffff09 70px, #ffffff0d 77px, #09062250 80px), radial-gradient(ellipse 82% 61% at 50% 100%, #9b92f6 0%, #726be0 25%, #48418b 55%, transparent 86%), linear-gradient(120deg, #12102b, #211c4e 65%, #302963); }
+
 }
 @media (max-width: 650px) {
   .masthead-notch-label { bottom: 8px; font-size: 11px; padding: 4px 10px; gap: 4px; }
@@ -235,16 +234,18 @@
   .pdf-home .academy-masthead { padding-bottom: 62px; }
 }
 .masthead-word {
-  z-index: -1; position: absolute; top: 89px; left: 50%; transform: translateX(-50%);
-  font: 800 clamp(110px, 23.6vw, 340px)/.88 Outfit, sans-serif; letter-spacing: -.055em;
-  color: #ffffff09; -webkit-text-stroke: 1px #ffffff12;
+  position: absolute; left: 50%; top: 127px; transform: translateX(-50%);
+  width: min(100%, 1640px); height: auto; pointer-events: none;
 }
+.masthead-orbit { position: absolute; left: 6.5%; top: -4px; width: 27%; color: #dbd7ff70; pointer-events: none; }
+.masthead-second-line { position: relative; font: inherit; }
+.masthead-second-line::after { content: "✦"; position: absolute; left: calc(100% + .37em); top: 34%; font: 400 .62em/1 Outfit, sans-serif; color: #a99fff; }
 .masthead-copy { position: relative; max-width: 960px; margin: auto; }
 .masthead-copy::before, .masthead-copy::after { content: "✦"; position: absolute; color: #b2aaff; text-shadow: 0 0 20px #9f95ff90; }
 .masthead-copy::before { left: 5%; top: 97px; font-size: 34px; }
-.masthead-copy::after { right: 4%; top: 25px; font-size: 62px; color: white; }
-.pdf-home .masthead-copy h1 { color: white; margin: 22px 0 24px; font-size: clamp(40px, 5.3vw, 76px); line-height: 1.07; font-weight: 680; }
-.masthead-copy p { max-width: 640px; margin: auto; color: #d1cede; font-size: 17px; line-height: 1.6; }
+.masthead-copy::after { right: 4%; top: 22px; font-size: 62px; color: white; }
+.pdf-home .masthead-copy h1 { color: white; margin: 20px 0 22px; font-size: clamp(40px, 5.35vw, 77px); line-height: 1.055; font-weight: 650; }
+.masthead-copy p { max-width: 640px; margin: auto; color: #c6c3d4; font-size: 17px; line-height: 1.6; }
 .masthead-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 25px 0 4px; }
 .masthead-actions a { display: flex; gap: 12px; align-items: center; border-radius: 999px; padding: 8px 22px; color: white; font-weight: 600; font-size: 15px; border: 1px solid #ffffff40; background: #ffffff0c; }
 .masthead-actions a:first-child { background: linear-gradient(110deg, #6055eb, #3c35b1); border: 0; padding-right: 8px; }
@@ -303,7 +304,8 @@
 @media(max-width: 900px) {
   .academy-track-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .academy-story-grid { grid-template-columns: 1fr; }
-  .masthead-copy::before, .masthead-copy::after { display: none; }
+  .masthead-copy::before, .masthead-copy::after, .masthead-orbit, .masthead-second-line::after { display: none; }
+  .masthead-word { top: 96px; }
 }
 @media(max-width: 650px) {
   .academy-banner { min-height: 380px; padding: 110px 20px 65px; }
@@ -602,3 +604,91 @@
 .pdf-public :is(#enquire, #enquire-now) form option { color: #211c43; background: white; }
 .pdf-public :is(#enquire, #enquire-now) form button[type="submit"] { background: white; color: #211c43; border-radius: 999px; }
 .pdf-catalog #enquire h3 span { color: white; }
+/* The lighting is independent of the lettering, artwork and live page content. */
+.pdf-public {
+  --hero-rib: linear-gradient(90deg, transparent, #ffffff05 38%, #ffffff11 91%, #ffffff09 96%, #08062422);
+  --glass-tint: linear-gradient(150deg, #ffffff26, #ffffff0c 65%, #ffffff08);
+}
+.academy-masthead, .academy-banner {
+  background-image: url('/redesign-home/hero-grain.png'), var(--hero-rib), var(--hero-light);
+  background-color: #0b0929;
+  background-size: 96px 96px, max(44px, 5.55556%) 100%, 100% 100%;
+  background-repeat: repeat, repeat-x, no-repeat;
+}
+.academy-masthead { --hero-light: url('/redesign-home/home-hero-light.png'); }
+.academy-banner { --hero-light: url('/redesign-home/inner-hero-light.png'); }
+.pdf-public .custom-header { background: linear-gradient(155deg,#ffffff24,#ffffff0b 60%,#ffffff10); border-color: #ffffff3b; box-shadow: inset 0 1px 0 #ffffff13; }
+.pdf-public .custom-header .nav-pill a { padding: 9px 17px; font: 400 14px/20px 'Plus Jakarta Sans',sans-serif; color: #dcd9e6; }
+.pdf-public .custom-header .nav-pill a.active, .pdf-course-detail .custom-header .nav-pill a:is([href="/courses"],[href="/course"]) { color: white; font-weight: 500; }
+.pdf-public .custom-header :is(.btn-enroll,.header-btn,a.bg-brand) {
+  padding: 12px 21px; background: linear-gradient(110deg,#5b53e3,#3c36b6); font-size: 14px; font-weight: 500; line-height: 20px;
+}
+@media (min-width: 901px) {
+  .pdf-public .custom-header { padding-right: 8px; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .pdf-public .custom-header .nav-pill a { padding-inline: 10px; }
+}
+.masthead-stat, .masthead-project, .masthead-job {
+  background: var(--glass-tint); border-color: #ffffff42;
+  box-shadow: inset 0 1px 0 #ffffff22, 0 18px 38px -24px #08072694;
+  backdrop-filter: blur(18px);
+}
+.pdf-about #our-story { padding: 32px 20px clamp(64px,6.7vw,96px); }
+.pdf-about #our-story > div { width: min(1240px,100%); }
+.pdf-about #our-story .text-center { margin-bottom: clamp(36px,4vw,56px); }
+.pdf-about #our-story h2, .pdf-course-detail .pdf-learning h2 { font: 600 clamp(32px,3.6vw,52px)/1.08 Outfit,sans-serif; color: #15133b; letter-spacing: -.035em; }
+.pdf-about #our-story h2 + div { display: none; }
+.academy-story-grid > div { border-radius: 24px; box-shadow: 0 2px 5px #19163a08; }
+.story-card-icon { display: block; width: 48px; height: 48px; padding: 14px; margin-bottom: clamp(22px,3.2vw,46px); border-radius: 50%; background: #f1f2f7; color: #292451; }
+.academy-story-grid > div:nth-child(2) .story-card-icon { background: #ffffff1f; color: white; }
+.academy-story-grid > div:nth-child(2) p { color: #e0dcef; }
+.pdf-contact .academy-banner + section > div { max-width: 1240px; padding-inline: 0; width: calc(100% - 40px); }
+.pdf-contact .academy-banner + section { padding-block: clamp(36px,3vw,44px); }
+.pdf-contact .academy-banner + section > div > .flex { gap: 24px; }
+.pdf-contact .academy-banner + section .bg-white:has(> form) { border-radius: 24px; box-shadow: 0 2px 5px #19163a09; padding: clamp(22px,3vw,40px); }
+.pdf-contact .academy-banner + section > div > .flex > div:first-child > div { background: var(--glass-tint); border: 1px solid #ffffff38; }
+.pdf-contact .academy-banner + section form button[type="submit"]:enabled { border-radius: 999px; background: linear-gradient(105deg,#5850db,#201b51); box-shadow: none; justify-content: space-between; }
+.pdf-contact .academy-banner + section form button[type="submit"]:enabled svg { order: 1; padding: 8px; width: 32px; height: 32px; border-radius: 50%; color: #282253; background: white; }
+.pdf-catalog #courses-catalog > div > .flex:has(input) { width: fit-content; max-width: 100%; margin-inline: auto; padding: 7px; gap: 14px; border-radius: 999px; box-shadow: none; }
+.pdf-catalog #courses-catalog > div > .flex:has(input) button { border-radius: 999px; }
+.catalog-photo-caption { background: linear-gradient(145deg,#484160c4,#18132fbd); border: 1px solid #ffffff40; backdrop-filter: blur(16px); }
+.pdf-course-detail #career-opportunities .grid > div, .pdf-catalog .campus-band .grid > div { background: var(--glass-tint); border: 1px solid #ffffff38; box-shadow: inset 0 1px 0 #ffffff15; backdrop-filter: blur(14px); }
+.pdf-course-detail .pdf-learning:has(.learning-panels) { padding-inline: 0; }
+.pdf-course-detail .pdf-learning:has(.learning-panels) > div:first-child { padding-inline: 0; }
+.learning-panels .learning-points { border: 0; padding-top: 0; }
+.learning-panels .learning-points::before { content: ''; display: block; height: 5px; border-radius: 99px; margin-bottom: 10px; background: linear-gradient(90deg,#282253 30%,#e8e8ef 30%); }
+.learning-panels > div:nth-child(2) .learning-points::before { background: linear-gradient(90deg,#ffffffd9 70%,#ffffff2e 70%); }
+.learning-panels > div:nth-child(2) .learning-points li { border-bottom-color: #ffffff21; }
+@media (min-width: 1024px) {
+  .pdf-course-detail .pdf-learning:has(.learning-panels) { width: min(1240px,calc(100vw - 48px)); left: 50%; transform: translateX(-50%); }
+}
+@media (max-width: 767px) {
+  .pdf-catalog #courses-catalog > div > .flex:has(input) { width: 100%; border-radius: 20px; padding: 12px; }
+}
+.pdf-public {
+  --panel-light: radial-gradient(ellipse 52% 63% at 50% 108%, #534bddbd 0%, #4a43cc85 45%, transparent 96%);
+  --academy-bars: repeating-linear-gradient(90deg, transparent 0, #ffffff0e 72px, #ffffff07 77px, transparent 80px), var(--panel-light), linear-gradient(180deg,#0b0929,#1a164c);
+}
+.pdf-public .pdf-counselling { background: var(--academy-bars); }
+.pdf-public .pdf-counselling form, .home-counselling-layout > div:has(form) { background: var(--glass-tint); box-shadow: inset 0 1px 0 #ffffff19; backdrop-filter: blur(16px); }
+.pdf-home .certificate-band > div { max-width: 1240px; }
+.pdf-home .certificate-band .bg-white:has(img[alt="Official Seal"]) {
+  width: min(100%, 530px); max-width: none; border: 1px solid #ffffff55; border-radius: 18px;
+  box-shadow: 0 0 0 10px #ffffff1c, 0 18px 40px #08062244;
+}
+.pdf-home .certificate-band .flex-wrap > span, .pdf-home .certificate-band .w-full > span,
+.pdf-course-detail #career-opportunities > div > div:first-child > span {
+  border-radius: 999px; border: 1px solid #ffffff38; background: #ffffff13; color: #eeedf9; box-shadow: none;
+}
+.pdf-home .certificate-band a[href="#enroll"] { background: white; color: #221e4a; padding: 8px 9px 8px 19px; box-shadow: none; }
+.pdf-home .certificate-band a[href="#enroll"] svg { color: white; background: #292454; border-radius: 50%; padding: 7px; width: 30px; height: 30px; }
+.pdf-home .certificate-band .w-full > p { color: #d3cfe4; }
+.pdf-course-detail #career-opportunities .grid > div > .bg-indigo-50 { background: #ffffff17; color: white; border-radius: 50%; }
+.learning-panels > div:has(.learning-points) > div:first-child { float: right; margin: 0 0 8px 12px; font: 600 38px/1 Outfit,sans-serif; }
+.learning-panels > div:has(.learning-points) > div:nth-child(2) { font: 600 20px/1.2 Outfit,sans-serif; }
+.learning-panels .learning-points { clear: both; padding-top: 12px; }
+@media (min-width: 1024px) {
+  .pdf-course-detail .academy-banner { justify-content: flex-start; padding-top: 115px; }
+  .pdf-course-detail .academy-banner .academy-eyebrow { padding-block: 6px; }
+}

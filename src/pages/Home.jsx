@@ -995,10 +995,32 @@ function Home() {
 
       {/* Hero Section - 2-Column Split Layout */}
       <section className="academy-masthead">
-        <div className="masthead-word" aria-hidden="true">UPSERA</div>
+        <svg className="masthead-word" viewBox="0 0 1440 252" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="masthead-letter-fill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stopColor="white" stopOpacity=".066" />
+              <stop offset="1" stopColor="white" stopOpacity=".008" />
+            </linearGradient>
+            <filter id="masthead-letter-edge" x="-2%" y="-3%" width="104%" height="106%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius=".9" />
+              <feComposite in2="SourceAlpha" operator="out" result="edge" />
+              <feFlood floodColor="white" floodOpacity=".075" />
+              <feComposite in2="edge" operator="in" />
+            </filter>
+            <text id="masthead-letters" x="0" y="250" fontFamily="Outfit, sans-serif" fontSize="340"
+              fontWeight="800" letterSpacing="-18.7">UPSERA</text>
+          </defs>
+          <g transform="translate(104 0) scale(.986 .965)">
+            <use href="#masthead-letters" fill="url(#masthead-letter-fill)" />
+            <use href="#masthead-letters" filter="url(#masthead-letter-edge)" />
+          </g>
+        </svg>
         <div className="masthead-copy">
+          <svg className="masthead-orbit" viewBox="0 0 260 140" aria-hidden="true" focusable="false">
+            <path d="M9 128C19 46 118 -17 248 15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 7" />
+          </svg>
           <span className="academy-eyebrow">Your Future Starts With <b>The Right Skills</b></span>
-          <h1>Learn Practical Skills.<br />Create Your Future<br />with Upsera Academy.</h1>
+          <h1>Learn Practical Skills.<br /><span className="masthead-second-line">Create Your Future</span><br />with Upsera Academy.</h1>
           <p>Discover practical training, hands-on projects &amp; career-focused learning designed to help you develop new Technology and marketing skills, grow your confidence &amp; also prepare for professional opportunities.</p>
           <div className="masthead-actions">
             <a href="#courses">Explore Your Path <ArrowRight size={18} /></a>
